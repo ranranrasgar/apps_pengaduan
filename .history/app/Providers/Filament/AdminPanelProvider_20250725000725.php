@@ -88,7 +88,7 @@ class AdminPanelProvider extends PanelProvider
                     NavigationGroup::make('Dashboard')
                         ->items([
                             NavigationItem::make('Dashboard')
-                             ->visible(fn () => Filament::auth()->user()?->can('view_pengaduan')),
+                             ->visible(fn () => Filament::auth()->user()?->can('view_pengaduan'))
                                 ->url(fn() => route('filament.admin.pages.dashboard'))
                                 ->icon('heroicon-o-home'),
 
