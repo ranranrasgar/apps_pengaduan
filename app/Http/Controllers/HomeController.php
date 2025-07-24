@@ -42,7 +42,7 @@ class HomeController extends Controller
 
             // Status tombol absen
             $statusAbsen = 'belum_masuk';
-            if ($absenHariIni && is_null($absenHariIni->tgl_keluar)) {
+            if ($absenHariIni && $absenHariIni->status === 'h' && is_null($absenHariIni->tgl_keluar)) {
                 $statusAbsen = 'masuk_belum_keluar';
             } elseif ($absenHariIni && $absenHariIni->tgl_keluar) {
                 $statusAbsen = 'sudah_keluar';

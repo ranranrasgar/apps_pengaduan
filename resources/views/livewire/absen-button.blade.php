@@ -1,5 +1,8 @@
-<div class="custom-block custom-block-balance bg-white w-100 mt-4" id="absen-box">
+{{-- custom-block-balance --}}
+<div class="custom-block  bg-white w-100 mt-4" id="absen-box">
     <div class="d-flex align-items-center justify-content-between mt-3 mb-3">
+
+        <h5 class="card-title mb-3">Absensi Hari Ini</h5>
 
         @if ($statusAbsen === 'belum_masuk')
             {{-- Tombol pilihan status Absen --}}
@@ -20,12 +23,14 @@
                     <i class="bi bi-x-circle"></i> Absen Alfa
                 </button>
             </div>
-        @elseif($statusAbsen === 'masuk_belum_keluar')
+        @elseif ($statusAbsen === 'masuk_belum_keluar')
+            {{-- Tombol Absen Keluar --}}
             <button type="button" wire:click.prevent="absenKeluar" class="btn btn-warning w-100 btn-absen">
                 <i class="bi bi-box-arrow-left"></i> Absen Keluar
             </button>
         @else
-            <button type="button" class="btn btn-secondary w-100  btn-absen" disabled>
+            {{-- Sudah Absen --}}
+            <button type="button" class="btn btn-secondary w-100 btn-absen" disabled>
                 <i class="bi bi-check-circle"></i> Sudah Absen
             </button>
         @endif

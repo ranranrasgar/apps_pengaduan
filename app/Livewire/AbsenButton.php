@@ -65,10 +65,18 @@ class AbsenButton extends Component
         $this->absenTerakhir = Absensi::where('id_karyawan', $karyawan->id)
             ->latest('tgl_masuk')
             ->first();
+        // Tentukan status UI sesuai jenis absen
+        if ($status === 'h') {
+            $this->statusAbsen = 'masuk_belum_keluar'; // Tampilkan tombol keluar
+        } else {
+            $this->statusAbsen = 'sudah_absen'; // Langsung disable tombol
+        }
 
-        $this->statusAbsen = 'masuk_belum_keluar';
+        session()->flash('success', "Absen " . strtoupper($status) . " berhasil.");
 
-        session()->flash('success', "Absen $status berhasil.");
+        // $this->statusAbsen = 'masuk_belum_keluar';
+
+        // session()->flash('success', "Absen $status berhasil.");
     }
 
 
@@ -122,7 +130,7 @@ class AbsenButton extends Component
 
         if (!$absen) {
             $this->statusAbsen = 'belum_masuk';
-        } elseif ($absen && is_null($absen->tgl_keluar)) {
+        } elseif ($absen && $absen->status === 'h' && is_null($absen->tgl_keluar)) {
             $this->statusAbsen = 'masuk_belum_keluar';
         } else {
             $this->statusAbsen = 'sudah_absen';

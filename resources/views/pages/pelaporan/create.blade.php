@@ -23,7 +23,8 @@
                         @endif
 
                         {{-- ✅ Form Start --}}
-                        <form action="{{ route('pelaporan.store') }}" method="POST" enctype="multipart/form-data">
+                        <form id="laporanForm" action="{{ route('pelaporan.store') }}" method="POST"
+                            enctype="multipart/form-data">
                             @csrf
 
                             {{-- 🧩 Include Form Isi --}}
@@ -39,7 +40,7 @@
                                         Upload Foto
                                     </button>
 
-                                    {{-- Hidden Input di Form --}}
+                                    {{-- Hidden Inputs --}}
                                     <input type="file" name="fotos[]" id="cameraInput" accept="image/*"
                                         capture="environment" class="d-none" multiple>
                                     <input type="file" name="fotos[]" id="galleryInput" accept="image/*" class="d-none"
@@ -128,8 +129,10 @@
             }
         </style>
 
-        {{-- 🧠 JS Preview --}}
+        {{-- 🧠 JS Preview & Resize --}}
         <script>
+            const maxSize = 2 * 1024 * 1024; // 2MB
+
             function previewFiles(input, containerId) {
                 const container = document.getElementById(containerId);
                 container.innerHTML = '';
@@ -144,16 +147,74 @@
                 });
             }
 
-            document.getElementById('uploadFoto')?.addEventListener('change', function() {
-                previewFiles(this, 'previewDesktop');
+            async function compressAndPreview(inputId, containerId) {
+                const input = document.getElementById(inputId);
+                const files = input.files;
+                const dataTransfer = new DataTransfer();
+
+                for (const file of files) {
+                    if (file.size > maxSize) {
+                        const resized = await resizeImage(file, 1280, 0.7);
+                        if (resized.size <= maxSize) {
+                            dataTransfer.items.add(resized);
+                        } else {
+                            alert(`File "${file.name}" terlalu besar (>2MB) meskipun sudah dikompres.`);
+                        }
+                    } else {
+                        dataTransfer.items.add(file);
+                    }
+                }
+
+                input.files = dataTransfer.files;
+                previewFiles(input, containerId);
+            }
+
+            function resizeImage(file, maxDim, quality = 0.8) {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const img = new Image();
+                        img.onload = function() {
+                            let width = img.width;
+                            let height = img.height;
+                            if (width > height && width > maxDim) {
+                                height *= maxDim / width;
+                                width = maxDim;
+                            } else if (height > maxDim) {
+                                width *= maxDim / height;
+                                height = maxDim;
+                            }
+
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, width, height);
+
+                            canvas.toBlob((blob) => {
+                                const resizedFile = new File([blob], file.name, {
+                                    type: file.type,
+                                    lastModified: Date.now()
+                                });
+                                resolve(resizedFile);
+                            }, file.type, quality);
+                        };
+                        img.src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            document.getElementById('uploadFoto')?.addEventListener('change', () => {
+                compressAndPreview('uploadFoto', 'previewDesktop');
             });
 
-            document.getElementById('cameraInput')?.addEventListener('change', function() {
-                previewFiles(this, 'previewMobile');
+            document.getElementById('cameraInput')?.addEventListener('change', () => {
+                compressAndPreview('cameraInput', 'previewMobile');
             });
 
-            document.getElementById('galleryInput')?.addEventListener('change', function() {
-                previewFiles(this, 'previewMobile');
+            document.getElementById('galleryInput')?.addEventListener('change', () => {
+                compressAndPreview('galleryInput', 'previewMobile');
             });
         </script>
     @endsection
