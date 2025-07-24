@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Pages\Dashboard;
+use Filament\Facades\Filament;
 use Filament\Support\Assets\Css;
 use Filament\Support\Colors\Color;
 use Illuminate\Auth\Events\Verified;
@@ -88,10 +89,12 @@ class AdminPanelProvider extends PanelProvider
                     NavigationGroup::make('Dashboard')
                         ->items([
                             NavigationItem::make('Dashboard')
+                                ->visible(fn() => Filament::auth()->user()?->can('access_admin_panel'))
                                 ->url(fn() => route('filament.admin.pages.dashboard'))
                                 ->icon('heroicon-o-home'),
 
                             NavigationItem::make('Pelaporan')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_pengaduan'))
                                 ->url(fn() => route('filament.admin.resources.pengaduans.index'))
                                 ->icon('heroicon-o-video-camera-slash'),
                         ]),
@@ -100,20 +103,25 @@ class AdminPanelProvider extends PanelProvider
                         ->items([
                             NavigationItem::make('Data Karyawan')
                                 ->url(fn() => route('filament.admin.resources.karyawans.index'))
+                                ->visible(fn() => Filament::auth()->user()?->can('view_karyawan'))
                                 ->icon('heroicon-o-users'),
 
                             NavigationItem::make('Absensi')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_absensi'))
                                 ->url(fn() => route('filament.admin.resources.absensis.index'))
                                 ->icon('heroicon-o-clock'),
 
                             NavigationItem::make('Penggajian')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_penggajian'))
                                 ->url(fn() => route('filament.admin.resources.penggajians.index'))
                                 ->icon('heroicon-o-currency-dollar'),
 
                             NavigationItem::make('Slip Gaji')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_slip_gaji'))
                                 ->url(fn() => route('filament.admin.resources.slip-gajis.index'))
                                 ->icon('heroicon-o-document-text'),
                             NavigationItem::make('Rekap Kehadiran')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_rekap_kehadiran'))
                                 ->url(fn() => route('filament.admin.resources.rekap-kehadirans.index'))
                                 ->icon('heroicon-o-chart-bar'),
                         ]),
@@ -128,10 +136,12 @@ class AdminPanelProvider extends PanelProvider
                     NavigationGroup::make('User Management')
                         ->items([
                             NavigationItem::make('Users')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_user'))
                                 ->url(fn() => route('filament.admin.resources.users.index'))
                                 ->icon('heroicon-o-user-circle'),
 
                             NavigationItem::make('Roles')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_role'))
                                 ->url(fn() => route('filament.admin.resources.roles.index'))
                                 ->icon('heroicon-o-key'),
 
@@ -144,18 +154,23 @@ class AdminPanelProvider extends PanelProvider
                     NavigationGroup::make('Master Data')
                         ->items([
                             NavigationItem::make('Jenis Pengaduan')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_pengaduan_jenis'))
                                 ->url(fn() => route('filament.admin.resources.pengaduan-jenis.index'))
                                 ->icon('heroicon-o-clipboard-document-list'),
                             NavigationItem::make('Pendidikan')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_pendidikan'))
                                 ->url(fn() => route('filament.admin.resources.pendidikans.index'))
                                 ->icon('heroicon-o-academic-cap'),
                             NavigationItem::make('Jabatan')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_jabatan'))
                                 ->url(fn() => route('filament.admin.resources.jabatans.index'))
                                 ->icon('heroicon-o-clipboard-document-list'),
                             NavigationItem::make('Under')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_under'))
                                 ->url(fn() => route('filament.admin.resources.kantors.index'))
                                 ->icon('heroicon-o-clipboard-document-list'),
                             NavigationItem::make('Status Pernikahan')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_status_pernikahan'))
                                 ->url(fn() => route('filament.admin.resources.status-pernikahans.index'))
                                 ->icon('heroicon-o-heart'),
 
