@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="container">
-        <h3>Tambah Pengaduan</h3>
+        <h3>Laporan Baru</h3>
         <form action="{{ route('pelaporan.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @if ($errors->any())
