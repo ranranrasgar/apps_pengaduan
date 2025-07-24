@@ -17,6 +17,10 @@ class RekapKehadiranResource extends Resource
 {
     protected static ?string $model = Karyawan::class;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Filament::auth()->user()?->can('view_pengaduan');
+    }
     // protected static ?string $navigationIcon = 'heroicon-o-book-open';
     // protected static ?string $navigationLabel = 'Rekap Kehadiran';
     // protected static ?int $navigationShort = 30;

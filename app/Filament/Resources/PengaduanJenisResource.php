@@ -27,7 +27,10 @@ class PengaduanJenisResource extends Resource
 
     // protected static ?string $navigationGroup = 'Master Data';
     // protected static ?int $navigationShort = 20;
-
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Filament::auth()->user()?->can('view_pengaduan');
+    }
     public static function form(Form $form): Form
     {
         return $form

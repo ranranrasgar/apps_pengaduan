@@ -7,6 +7,7 @@ use Filament\Tables;
 use App\Models\Kantor;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
+use Filament\Facades\Filament;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
@@ -25,6 +26,12 @@ class KantorResource extends Resource
     // protected static ?string $pluralModelLabel = 'Data Under';
     // protected static ?string $navigationGroup = 'Master Data';
     // protected static ?int $navigationShort = 10;
+
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Filament::auth()->user()?->can('view_pengaduan');
+    }
 
     public static function form(Form $form): Form
     {

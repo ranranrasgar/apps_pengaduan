@@ -8,6 +8,7 @@ use App\Models\Kantor;
 use Filament\Forms\Form;
 use App\Models\Pengaduan;
 use Filament\Tables\Table;
+use Filament\Facades\Filament;
 use Filament\Actions\EditAction;
 use Filament\Resources\Resource;
 use Filament\Tables\Filters\Filter;
@@ -37,7 +38,10 @@ class PengaduanResource extends Resource
     // protected static ?string $slug = 'data-pelaporan';
     // protected static ?string $pluralModelLabel = 'Data Pelaporan';
     // protected static ?int $navigationShort = 21;
-
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Filament::auth()->user()?->can('view_pengaduan');
+    }
     public static function form(Form $form): Form
     {
         return $form
@@ -344,10 +348,6 @@ class PengaduanResource extends Resource
         ];
     }
 
-    // public static function shouldRegisterNavigation(): bool
-    // {
-    //     return Filament::auth()->user()?->can('view_pengaduan');
-    // }
 
     // public static function canViewAny(): bool
     // {

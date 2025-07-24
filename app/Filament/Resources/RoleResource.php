@@ -20,6 +20,11 @@ class RoleResource extends Resource
     // protected static ?string $navigationGroup = 'User';
     // protected static ?int $navigationShort = 41;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Filament::auth()->user()?->can('view_pengaduan');
+    }
+
     public static function form(Form $form): Form
     {
         return $form

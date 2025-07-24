@@ -31,7 +31,10 @@ class AbsensiResource extends Resource
     // protected static ?string $pluralModelLabel = 'Data Absensi';
     // protected static ?string $navigationGroup = 'Karyawan';
     // protected static ?int $navigationShort = 10;
-
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Filament::auth()->user()?->can('view_pengaduan');
+    }
 
     public static function form(Form $form): Form
     {

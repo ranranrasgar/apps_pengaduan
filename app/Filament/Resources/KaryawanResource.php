@@ -30,6 +30,10 @@ class KaryawanResource extends Resource
     // protected static ?string $navigationGroup = 'Karyawan';
     // protected static ?int $navigationShort = 11;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Filament::auth()->user()?->can('view_pengaduan');
+    }
     public static function form(Form $form): Form
     {
         return $form
@@ -277,12 +281,6 @@ class KaryawanResource extends Resource
             'create' => Pages\CreateKaryawan::route('/create'),
             'edit' => Pages\EditKaryawan::route('/{record}/edit'),
         ];
-    }
-
-    // Role & Permission untuk KaryawanResource
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_karyawan');
     }
 
     // public static function canViewAny(): bool
