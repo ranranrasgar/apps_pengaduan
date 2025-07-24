@@ -19,7 +19,8 @@ class JabatanResource extends Resource
     protected static ?string $model = Jabatan::class;
 
     // protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
+    protected static ?string $slug = 'data-jabatan';
+    protected static ?string $pluralModelLabel = 'Data Jabatan';
     public static function shouldRegisterNavigation(): bool
     {
         return Filament::auth()->user()?->can('view_pengaduan');

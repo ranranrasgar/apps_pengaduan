@@ -18,6 +18,8 @@ use App\Filament\Resources\StatusPernikahanResource\RelationManagers;
 class StatusPernikahanResource extends Resource
 {
     protected static ?string $model = StatusPernikahan::class;
+    protected static ?string $slug = 'data-status-pernikahan';
+    protected static ?string $pluralModelLabel = 'Status Pernikahan';
 
     // protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     // protected static ?string $slug = 'data-status-pernikahan';

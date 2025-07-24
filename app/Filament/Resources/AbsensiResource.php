@@ -25,6 +25,8 @@ class AbsensiResource extends Resource
     protected static ?string $model = Absensi::class;
 
     // protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-check';
+    protected static ?string $slug = 'data-absensi';
+    protected static ?string $pluralModelLabel = 'Data Absensi';
 
     // protected static ?string $navigationLabel = 'Absensi';
     // protected static ?string $slug = 'data-absen';

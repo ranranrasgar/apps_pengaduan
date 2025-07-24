@@ -62,7 +62,7 @@ class HomeController extends Controller
         }
 
         // Jika Admin/Staff → masuk ke panel Filament
-        if ($user->hasAnyRole(['super_admin', 'Staff'])) {
+        if ($user->hasAnyRole(['super_admin', 'Staff', 'Admin'])) {
             return redirect()->route('filament.admin.pages.dashboard');
         }
 

@@ -21,10 +21,12 @@ class RoleResource extends Resource
     // protected static ?string $navigationGroup = 'User';
     // protected static ?int $navigationShort = 41;
 
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_pengaduan');
-    }
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_pengaduan');
+    // }
+
+    protected static ?string $pluralModelLabel = 'Data Role';
 
     public static function form(Form $form): Form
     {

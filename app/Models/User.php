@@ -19,7 +19,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->hasAnyRole(['super_admin', 'admin', 'Staff', 'Karyawan']);
+        return $this->hasAnyRole(['super_admin', 'Admin', 'Staff', 'Karyawan']);
         // return str_ends_with($this->email, '@apps.elapor-rrm.com') && $this->hasVerifiedEmail();
     }
 

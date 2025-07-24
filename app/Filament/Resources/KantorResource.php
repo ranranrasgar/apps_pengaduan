@@ -27,7 +27,8 @@ class KantorResource extends Resource
     // protected static ?string $navigationGroup = 'Master Data';
     // protected static ?int $navigationShort = 10;
 
-
+    protected static ?string $slug = 'data-under';
+    protected static ?string $pluralModelLabel = 'Data Under';
     public static function shouldRegisterNavigation(): bool
     {
         return Filament::auth()->user()?->can('view_pengaduan');

@@ -21,6 +21,9 @@ class SlipGajiResource extends Resource
 {
     protected static ?string $model = Karyawan::class;
 
+    protected static ?string $slug = 'data-slip-gaji';
+    protected static ?string $pluralModelLabel = 'Data Slip gaji';
+
     // protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
     // protected static ?string $navigationLabel = 'Slip Gaji';
 

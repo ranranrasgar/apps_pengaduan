@@ -24,6 +24,7 @@ class UserResource extends Resource
     // protected static ?string $navigationGroup = 'User';
     // protected static ?int $navigationShort = 42;
 
+    protected static ?string $pluralModelLabel = 'Data User';
     public static function form(Form $form): Form
     {
         return $form

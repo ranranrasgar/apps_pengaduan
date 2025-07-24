@@ -28,6 +28,10 @@ class PengaduanJenisResource extends Resource
 
     // protected static ?string $navigationGroup = 'Master Data';
     // protected static ?int $navigationShort = 20;
+
+    protected static ?string $slug = 'data-jenis-pelaporan';
+    protected static ?string $pluralModelLabel = 'Data Jenis Pelaporan';
+
     public static function shouldRegisterNavigation(): bool
     {
         return Filament::auth()->user()?->can('view_pengaduan');

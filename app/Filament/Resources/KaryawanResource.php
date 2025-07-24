@@ -30,10 +30,13 @@ class KaryawanResource extends Resource
     // protected static ?string $navigationGroup = 'Karyawan';
     // protected static ?int $navigationShort = 11;
 
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_pengaduan');
-    }
+    protected static ?string $slug = 'data-karyawan';
+    protected static ?string $pluralModelLabel = 'Data Karyawan';
+
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_pengaduan');
+    // }
     public static function form(Form $form): Form
     {
         return $form

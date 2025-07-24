@@ -25,7 +25,8 @@ class PenggajianResource extends Resource
     protected static ?string $model = Penggajian::class;
 
     // protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
+    protected static ?string $slug = 'data-penggajian';
+    protected static ?string $pluralModelLabel = 'Data Penggajian';
     public static function shouldRegisterNavigation(): bool
     {
         return Filament::auth()->user()?->can('view_pengaduan');

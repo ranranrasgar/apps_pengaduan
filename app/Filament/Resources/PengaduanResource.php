@@ -35,8 +35,9 @@ class PengaduanResource extends Resource
     // protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
     // protected static ?string $navigationLabel = 'Pelaporan';
 
-    // protected static ?string $slug = 'data-pelaporan';
-    // protected static ?string $pluralModelLabel = 'Data Pelaporan';
+    protected static ?string $slug = 'data-pelaporan';
+    protected static ?string $pluralModelLabel = 'Data Pelaporan';
+
     // protected static ?int $navigationShort = 21;
     public static function shouldRegisterNavigation(): bool
     {
@@ -285,6 +286,7 @@ class PengaduanResource extends Resource
                         default => 'Status tidak diketahui',
                     })
                     ->label(false)
+                    ->visible(fn() => in_array(Filament::auth()->user()->getRoleNames()->first(), ['super_admin', 'Admin']))
                     // ->form([
                     //     Forms\Components\TextInput::make('password')
                     //         ->label('Konfirmasi Password')

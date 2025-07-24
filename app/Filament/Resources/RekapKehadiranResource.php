@@ -18,15 +18,16 @@ class RekapKehadiranResource extends Resource
 {
     protected static ?string $model = Karyawan::class;
 
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_pengaduan');
-    }
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_pengaduan');
+    // }
     // protected static ?string $navigationIcon = 'heroicon-o-book-open';
     // protected static ?string $navigationLabel = 'Rekap Kehadiran';
     // protected static ?int $navigationShort = 30;
     // protected static ?string $navigationGroup = 'Laporan';
-
+    protected static ?string $slug = 'data-rekap-kehadiran';
+    protected static ?string $pluralModelLabel = 'Data Rekap Kehadiran';
 
     public static function form(Form $form): Form
     {
