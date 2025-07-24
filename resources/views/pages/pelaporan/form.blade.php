@@ -53,10 +53,21 @@
     <input type="text" name="lokasi" class="form-control" value="{{ old('lokasi', $pengaduan->lokasi ?? '') }}">
 </div>
 
-<div class="mb-3">
+{{-- <div class="mb-3">
     <label class="form-label">Foto Laporan</label>
     <input type="file" name="fotos[]" class="form-control" multiple accept="image/*" capture="environment">
     <small class="form-text text-muted">Bisa pilih lebih dari 1 foto.</small>
+</div> --}}
+
+<div class="mb-3">
+    <label class="form-label">Foto Laporan</label>
+    {{-- Ambil dari Kamera --}}
+    <input type="file" name="fotos[]" class="form-control mb-2" accept="image/*" capture="environment">
+    <small class="form-text text-muted">Ambil langsung dari Kamera</small>
+
+    <!-- Input dari Galeri -->
+    <input type="file" name="fotos[]" class="form-control mt-2" accept="image/*" multiple>
+    <small class="form-text text-muted">Atau pilih dari Galeri (bisa lebih dari 1)</small>
 </div>
 
 @if (isset($pengaduan) && $pengaduan->fotos)
