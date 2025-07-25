@@ -37,8 +37,6 @@
         }
     </style>
 
-    @livewireStyles
-
     <!-- PWA Setup -->
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -52,6 +50,10 @@
                 .catch(err => console.log("Service Worker registration failed:", err));
         }
     </script>
+
+    @livewireStyles
+
+
 </head>
 
 <body>

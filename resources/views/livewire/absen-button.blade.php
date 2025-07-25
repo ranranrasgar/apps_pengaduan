@@ -1,8 +1,8 @@
 {{-- custom-block-balance --}}
-<div class="custom-block  bg-white w-100 mt-4" id="absen-box">
-    <div class="d-flex align-items-center justify-content-between mt-3 mb-3">
+<div class="custom-block custom-block-balance bg-white w-100 mt-3" id="absen-box">
+    <div class="d-flex align-items-center justify-content-between mt-2 mb-3">
 
-        <h5 class="card-title mb-3">Absensi Hari Ini</h5>
+        {{-- <h5 class="card-title mb-3">Absensi Hari Ini</h5> --}}
 
         @if ($statusAbsen === 'belum_masuk')
             {{-- Tombol pilihan status Absen --}}
