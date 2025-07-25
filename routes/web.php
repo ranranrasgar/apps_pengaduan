@@ -49,6 +49,7 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/foto/{id}', [PelaporanController::class, 'hapusFoto'])->name('foto.destroy');
 
         Route::get('/', [PelaporanController::class, 'index'])->name('index');
+        Route::get('/search', [PelaporanController::class, 'search'])->name('search');
         Route::get('/create', [PelaporanController::class, 'create'])->name('create');
         Route::post('/', [PelaporanController::class, 'store'])->name('store');
         Route::get('/{id}/edit', [PelaporanController::class, 'edit'])->name('edit');

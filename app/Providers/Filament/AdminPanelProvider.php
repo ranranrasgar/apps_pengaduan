@@ -3,14 +3,13 @@
 namespace App\Providers\Filament;
 
 use Filament\Panel;
+use App\Models\User;
 use Filament\PanelProvider;
 use Filament\Pages\Dashboard;
 use Filament\Facades\Filament;
 use Filament\Support\Assets\Css;
 use Filament\Support\Colors\Color;
-use Illuminate\Auth\Events\Verified;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Event;
+use Illuminate\Auth\Authenticatable;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Navigation\NavigationBuilder;
 use Illuminate\Session\Middleware\StartSession;
@@ -27,6 +26,7 @@ use App\Filament\Resources\AbsensiResource\Widgets\GrafikAbsensi;
 use App\Filament\Resources\PengaduanResource\Widgets\GrafikPengaduan;
 use App\Filament\Resources\AbsensiResource\Widgets\GrafikAbsensiHarian;
 use App\Filament\Resources\PengaduanResource\Widgets\GrafikPengaduanPerKantor;
+use Filament\Navigation\UserMenuItem;
 
 // Import class halaman otentikasi/profil yang diperlukan
 use Filament\Pages\Auth\Register;        // Untuk pendaftaran user baru
@@ -75,15 +75,18 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->login()
+
             // ->auth(fn() => auth()->check() && auth()->user()->can('access_admin_panel'))
             ->authMiddleware([
                 Authenticate::class,
                 // 'verified', // Pastikan user sudah verifikasi email jika menggunakan email verification
             ])
-            ->login()
+
             // ->homeUrl('/admin') // ✅ Redirect setelah login
 
             // })
+
             ->navigation(function (NavigationBuilder $builder) {
                 return $builder->groups([
                     NavigationGroup::make('Dashboard')

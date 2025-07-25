@@ -1,106 +1,98 @@
 <x-app-layout>
     @section('content')
-        <main class="main-wrapper ms-sm-auto py-4 px-md-4 border-start">
+        {{--
             <div class="title-group mb-3">
                 <h1 class="h2 mb-0">Buat Laporan</h1>
+            </div> --}}
+
+
+        <h6 class="mb-4">Formulir Laporan</h6>
+
+        {{-- ✅ Error Message --}}
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <strong>Gagal!</strong> Ada kesalahan:
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
+        @endif
 
-            <div class="row my-4">
-                <div class="col-12">
-                    <div class="custom-block bg-white p-4 rounded shadow-sm">
-                        <h6 class="mb-4">Formulir Laporan</h6>
+        {{-- ✅ Form Start --}}
+        <form class="custom-form" id="laporanForm" action="{{ route('pelaporan.store') }}" method="POST"
+            enctype="multipart/form-data">
+            @csrf
 
-                        {{-- ✅ Error Message --}}
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <strong>Gagal!</strong> Ada kesalahan:
-                                <ul class="mb-0">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
+            {{-- 🧩 Include Form Isi --}}
+            @include('pages.pelaporan.form')
 
-                        {{-- ✅ Form Start --}}
-                        <form id="laporanForm" action="{{ route('pelaporan.store') }}" method="POST"
-                            enctype="multipart/form-data">
-                            @csrf
+            {{-- 📁 Upload Section --}}
+            <div class="d-flex flex-column gap-2 mt-4">
 
-                            {{-- 🧩 Include Form Isi --}}
-                            @include('pages.pelaporan.form')
+                {{-- ✅ Mobile (Show Modal, file tetap dalam form) --}}
+                <div class="mobile-card">
+                    <div class="d-flex mt-4 gap-2">
+                        <button type="button" class="btn btn-outline-secondary w-100 fw-bold" data-bs-toggle="modal"
+                            data-bs-target="#uploadModal">
+                            Upload Foto
+                        </button>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">Simpan</button>
+                    </div>
+                    {{-- Hidden Inputs --}}
+                    <input type="file" name="fotos[]" id="cameraInput" accept="image/*" capture="environment"
+                        class="d-none" multiple>
+                    <input type="file" name="fotos[]" id="galleryInput" accept="image/*" class="d-none" multiple>
 
-                            {{-- 📁 Upload Section --}}
-                            <div class="d-flex flex-column gap-2 mt-4">
+                    <div id="previewMobile" class="d-flex flex-wrap mt-3 justify-content-center"></div>
 
-                                {{-- ✅ Mobile (Show Modal, file tetap dalam form) --}}
-                                <div class="mobile-card">
-                                    <button type="button" class="btn btn-outline-secondary w-100" data-bs-toggle="modal"
-                                        data-bs-target="#uploadModal">
-                                        Upload Foto
-                                    </button>
+                </div>
 
-                                    {{-- Hidden Inputs --}}
-                                    <input type="file" name="fotos[]" id="cameraInput" accept="image/*"
-                                        capture="environment" class="d-none" multiple>
-                                    <input type="file" name="fotos[]" id="galleryInput" accept="image/*" class="d-none"
-                                        multiple>
+                {{-- ✅ Desktop --}}
+                <div class="desktop-table">
+                    <label for="uploadFoto" class="form-label">Pilih Foto</label>
+                    <input type="file" name="fotos[]" id="uploadFoto" class="form-control mb-2" accept="image/*"
+                        multiple>
 
-                                    <div id="previewMobile" class="d-flex flex-wrap mt-3 justify-content-center"></div>
+                    <div id="previewDesktop" class="d-flex flex-wrap mt-2"></div>
 
-                                    <button type="submit" class="btn btn-primary w-100 mt-2">Simpan</button>
-                                </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-2">Simpan</button>
+                </div>
+            </div>
+        </form>
 
-                                {{-- ✅ Desktop --}}
-                                <div class="desktop-table">
-                                    <label for="uploadFoto" class="form-label">Pilih Foto</label>
-                                    <input type="file" name="fotos[]" id="uploadFoto" class="form-control mb-2"
-                                        accept="image/*" multiple>
-
-                                    <div id="previewDesktop" class="d-flex flex-wrap mt-2"></div>
-
-                                    <button type="submit" class="btn btn-primary w-100 mt-2">Simpan</button>
-                                </div>
-                            </div>
-                        </form>
-
-                        {{-- 📷 Modal Upload (Mobile Only) --}}
-                        <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel"
-                            aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content rounded">
-                                    <div class="modal-body text-center">
-                                        <h6 class="mb-3">Pilih Sumber Foto</h6>
-                                        <div class="d-flex gap-2">
-                                            <button type="button" class="btn btn-outline-secondary w-100"
-                                                onclick="document.getElementById('cameraInput').click()">
-                                                Kamera
-                                            </button>
-                                            <button type="button" class="btn btn-outline-secondary w-100"
-                                                onclick="document.getElementById('galleryInput').click()">
-                                                Galeri
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        {{-- 📷 Modal Upload (Mobile Only) --}}
+        <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content rounded">
+                    <div class="modal-body text-center">
+                        <h6 class="mb-3">Pilih Sumber Foto</h6>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary w-100"
+                                onclick="document.getElementById('cameraInput').click()">
+                                Kamera
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary w-100"
+                                onclick="document.getElementById('galleryInput').click()">
+                                Galeri
+                            </button>
                         </div>
-
-                        {{-- 🖼️ Preview Jika Edit --}}
-                        @if (isset($pengaduan) && $pengaduan->fotos)
-                            <div class="row mt-4">
-                                @foreach ($pengaduan->fotos as $foto)
-                                    <div class="col-3 mb-2">
-                                        <img src="{{ asset('storage/' . $foto->file_path) }}"
-                                            class="img-fluid rounded border">
-                                    </div>
-                                @endforeach
-                            </div>
-                        @endif
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
+
+        {{-- 🖼️ Preview Jika Edit --}}
+        @if (isset($pengaduan) && $pengaduan->fotos)
+            <div class="row mt-4">
+                @foreach ($pengaduan->fotos as $foto)
+                    <div class="col-3 mb-2">
+                        <img src="{{ asset('storage/' . $foto->file_path) }}" class="img-fluid rounded border">
+                    </div>
+                @endforeach
+            </div>
+        @endif
 
         {{-- 📜 Responsive Styles --}}
         <style>

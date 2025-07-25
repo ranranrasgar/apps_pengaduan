@@ -1,7 +1,7 @@
 <?php
 
 return [
-
+    'Forgot Your Password?' => 'Lupa Password?',
     'accepted' => 'Field :attribute harus diterima.',
     'accepted_if' => 'Field :attribute harus diterima jika :other adalah :value.',
     'active_url' => 'Field :attribute harus berupa URL yang valid.',

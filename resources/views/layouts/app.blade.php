@@ -38,6 +38,20 @@
     </style>
 
     @livewireStyles
+
+    <!-- PWA Setup -->
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then(() => console.log("Service Worker registered"))
+                .catch(err => console.log("Service Worker registration failed:", err));
+        }
+    </script>
 </head>
 
 <body>
@@ -106,8 +120,17 @@
             </div> --}}
 
             {{-- Pesan --}}
-            <main class="main-wrapper col-md-9 ms-sm-auto py-4 col-lg-9 px-md-4 border-start">
-                @yield('content')
+            {{-- <main class="main-wrapper col-md-9 ms-sm-auto py-4 col-lg-9 px-md-4 border-start"> --}}
+            <main class="main-wrapper col-lg-10 border-start ms-sm-auto">
+                <div class="row my-2">
+                    <div class="col-12">
+                        <div class="custom-block bg-white p-4 rounded shadow-sm">
+                            @yield('content')
+
+                        </div>
+                    </div>
+
+                </div>
                 @include('partials.footer')
             </main>
 

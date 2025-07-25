@@ -35,6 +35,14 @@ class User extends Authenticatable implements FilamentUser
         'photo',
     ];
 
+    public function getFilamentAvatarUrl(): ?string
+    {
+        return $this->photo
+            ? asset('storage/' . $this->photo)
+            : null;
+    }
+
+
     /**
      * The attributes that should be hidden for serialization.
      *

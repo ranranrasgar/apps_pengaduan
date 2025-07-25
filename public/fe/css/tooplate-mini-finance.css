@@ -24,6 +24,7 @@ https://www.tooplate.com/view/2135-mini-finance
   --link-hover-color:             #E63946;
 
   --body-font-family:             'Unbounded';
+  /* --body-font-family:             'Roboto Slab;'; */
 
   --h1-font-size:                 74px;
   --h2-font-size:                 46px;
@@ -573,8 +574,8 @@ strong {
   border-radius: var(--border-radius-small);
   position: relative;
   overflow: hidden;
-  margin-bottom: 24px;
-  padding: 30px;
+  margin-bottom: 10px;
+  padding: 10px;
 }
 
 .custom-block h2,
@@ -918,7 +919,7 @@ strong {
 -----------------------------------------*/
 .custom-form .form-control {
   color: var(--p-color);
-  border-radius: var(--border-radius-large);
+  /* border-radius: var(--border-radius-large); */
   font-size: var(--menu-font-size);
   margin-bottom: 24px;
   padding: 10px 20px;
@@ -943,7 +944,7 @@ strong {
 
 .custom-form button[type="button"],
 .custom-form button[type="submit"] {
-  border-radius: var(--border-radius-large);
+  /* border-radius: var(--border-radius-large); */
   font-size: var(--menu-font-size);
   transition: all 0.3s;
   margin-bottom: 0;

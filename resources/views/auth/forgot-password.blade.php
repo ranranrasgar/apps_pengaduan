@@ -34,8 +34,8 @@
                     @csrf
 
                     <div class="mb-3">
-                        <input class="form-control" type="email" name="email" id="email"
-                            placeholder="example@example.com" value="{{ old('email') }}" required autofocus>
+                        <input class="form-control" type="email" name="email" id="email" placeholder="Masukan email"
+                            value="{{ old('email') }}" required autofocus>
                     </div>
 
                     <div class="d-flex">

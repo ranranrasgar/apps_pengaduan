@@ -110,6 +110,33 @@ class PelaporanController extends Controller
         return view('pages.pelaporan.index', compact('data'));
     }
 
+    public function search(Request $request)
+    {
+        $karyawan = Auth::user()?->karyawan;
+
+        if (!$karyawan) {
+            abort(403, 'Karyawan tidak ditemukan.');
+        }
+
+        $query = Pengaduan::with(['relasifoto', 'karyawan', 'jenis_pengaduan'])
+            ->where('id_karyawan', $karyawan->id); // 👈 batasi hanya milik user login
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('judul', 'like', "%{$search}%")
+                    ->orWhere('deskripsi', 'like', "%{$search}%")
+                    ->orWhere('lokasi', 'like', "%{$search}%");
+            });
+        }
+
+        $data = $query->latest()->get();
+
+        return view('pages.pelaporan.index', compact('data'));
+    }
+
+
     public function create()
     {
         $jenis = \App\Models\PengaduanJenis::all();

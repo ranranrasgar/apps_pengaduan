@@ -11,10 +11,11 @@
         <span class="navbar-toggler-icon"></span>
     </button>
 
-    {{-- <form class="custom-form header-form ms-lg-3 ms-md-3 me-lg-auto me-md-auto order-2 order-lg-0 order-md-0"
-        action="#" method="get" role="form">
-        <input class="form-control" name="search" type="text" placeholder="Search" aria-label="Search" />
-    </form> --}}
+    <form class="custom-form header-form order-2 order-lg-0 order-md-0" action="{{ route('pelaporan.search') }}"
+        method="get">
+        <input class="form-control" name="search" type="text" placeholder="Cari laporan..."
+            value="{{ request('search') }}" />
+    </form>
 
     <div class="navbar-nav me-lg-2">
         <div class="nav-item text-nowrap d-flex align-items-center">

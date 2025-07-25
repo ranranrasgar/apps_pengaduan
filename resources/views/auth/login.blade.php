@@ -36,7 +36,7 @@
                         {{-- <label for="email" class="form-label">Email address</label> --}}
 
                         <input class="form-control" type="email" name="email" id="email" value="{{ old('email') }}"
-                            placeholder="example@example.com" required autofocus
+                            placeholder="Masukan email" required autofocus
                             class="form-control @error('email') is-invalid @enderror">
 
                         {{-- <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus
@@ -48,7 +48,7 @@
                         {{-- <label for="password" class="form-label">Password</label> --}}
 
                         <input class="form-control" type="password" name="password" id="password"
-                            value="{{ old('email') }}" placeholder="password" required autofocus
+                            value="{{ old('email') }}" placeholder="Masukan password" required autofocus
                             class="form-control @error('password') is-invalid @enderror">
 
 
@@ -90,7 +90,7 @@
                     <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
                         @if (Route::has('password.request'))
                             <a href="{{ route('password.request') }}" class="text-decoration-none">
-                                ← Forgot your password?
+                                ← Lupa Password?
                             </a>
                         @endif
                     </div>
