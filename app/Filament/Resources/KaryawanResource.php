@@ -21,6 +21,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Columns\BooleanColumn;
 use Filament\Tables\Enums\ActionsPosition;
 use Filament\Forms\Components\Actions\Action;
@@ -183,7 +184,8 @@ class KaryawanResource extends Resource
                 TextColumn::make('no_bpjs_tk'),
                 TextColumn::make('no_bpjs_kes'),
                 TextColumn::make('no_rekening'),
-                TextColumn::make('tanggal_masuk'),
+                TextColumn::make('tanggal_masuk')
+                    ->formatStateUsing(fn($state) => \Carbon\Carbon::parse($state)->format('d/m/Y')),
 
 
                 // BooleanColumn::make('is_active')
@@ -219,20 +221,33 @@ class KaryawanResource extends Resource
                     }),
                 // Filter Kota Kantor (asumsi relasi kantor punya field kota)
                 Tables\Filters\SelectFilter::make('kota')
-                    ->label('Kota Kantor')
+                    ->label('Kota')
                     ->options(function () {
-                        return \App\Models\Kantor::query()
+                        return \App\Models\Karyawan::query()
+                            ->select('kota')
+                            ->whereNotNull('kota') // Hindari value null
+                            ->distinct()
                             ->pluck('kota', 'kota')
                             ->toArray();
                     })
-                    ->attribute('kota')  // ⬅️ Penting agar $value terisi
+                    ->attribute('kota')
                     ->query(function ($query, $data) {
                         if ($data['value']) {
-                            $query->whereHas('kantor', function ($q) use ($data) {
-                                $q->where('kota', $data['value']);
-                            });
+                            $query->where('kota', $data['value']);
                         }
                     }),
+                SelectFilter::make('id_jabatan')
+                    ->label('Jabatan')
+                    ->relationship('jabatan', 'nama'),
+
+                SelectFilter::make('id_pendidikan')
+                    ->label('Pendidikan')
+                    ->relationship('pendidikan', 'nama'),
+
+                SelectFilter::make('id_status_pernikahan')
+                    ->label('Status Pernikahan')
+                    ->relationship('status_pernikahan', 'nama'),
+
                 Tables\Filters\SelectFilter::make('jenis_kelamin')
                     ->label('Jenis Kelamin')
                     ->options([
