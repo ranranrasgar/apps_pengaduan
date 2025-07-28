@@ -26,10 +26,12 @@
                 <a class="nav-link dropdown-toggle text-center" href="#" role="button" data-bs-toggle="dropdown"
                     aria-expanded="false" id="navbarLightDropdownMenuLink">
                     <i class="bi-bell"></i>
-                    <span
-                        class="position-absolute start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
-                        <span class="visually-hidden">New alerts</span>
-                    </span>
+
+                    @if (count($pengaduanNotif) + (!empty($dataHimbauan) ? 1 : 0) > 0)
+                        <span class="position-absolute start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ count($pengaduanNotif) + (!empty($dataHimbauan) ? 1 : 0) }}
+                        </span>
+                    @endif
                 </a>
 
                 <ul class="dropdown-menu dropdown-menu-lg-end notifications-block-wrap bg-white shadow"
