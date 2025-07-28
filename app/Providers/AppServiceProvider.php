@@ -53,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
                 if ($karyawan && $karyawan->id) {
                     $pengaduanNotif = Pengaduan::with('relasifoto')
                         ->where('id_karyawan', $karyawan->id) // <--- hanya milik user ini
-                        ->whereIn('status', ['Baru', 'Proses'])
+                        ->whereIn('status', ['Baru', 'Proses', 'Selesai'])
                         ->where('is_active', 1)
                         ->latest()
                         ->take(5)

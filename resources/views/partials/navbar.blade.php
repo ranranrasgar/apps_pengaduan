@@ -41,17 +41,20 @@
                             <a class="dropdown-item d-flex align-items-center"
                                 href="{{ route('himbauan.show', $dataHimbauan->id) }}">
                                 <div class="notifications-icon-wrap bg-warning">
-                                    @if ($dataHimbauan->gambar)
-                                        <img src="{{ asset('storage/' . $dataHimbauan->gambar) }}"
+                                    {{-- @if ($dataHimbauan->file)
+                                        <img src="{{ asset('storage/' . $dataHimbauan->file) }}"
                                             class="img-fluid rounded-circle"
                                             style="width: 32px; height: 32px; object-fit: cover;">
-                                    @else
-                                        <i class="notifications-icon bi-megaphone"></i>
-                                    @endif
+                                    @else --}}
+                                    <i class="notifications-icon bi-megaphone"></i>
+                                    {{-- @endif --}}
                                 </div>
                                 <div>
-                                    <span class="fw-bold">Himbauan</span>
-                                    <p>{{ Str::limit($dataHimbauan->isi, 50) }}</p>
+                                    <span class="fw-bold">{{ $dataHimbauan->judul }}</span>
+                                    <p>
+                                        {{ \Illuminate\Support\Str::limit(Str::substr($dataHimbauan->isi, 0, 30), 30, '') }}<br>
+                                        {{ \Illuminate\Support\Str::limit(Str::substr($dataHimbauan->isi, 30, 30), 30) }}
+                                    </p>
                                 </div>
                             </a>
                         </li>
@@ -63,19 +66,33 @@
                         <li class="notifications-block border-bottom pb-2 mb-2">
                             <a class="dropdown-item d-flex align-items-center"
                                 href="{{ route('pelaporan.show', $item->id) }}">
-                                <div class="notifications-icon-wrap bg-info">
-                                    @if ($item->relasifoto->first())
-                                        <img src="{{ asset('storage/' . $item->relasifoto->first()->foto) }}"
-                                            class="img-fluid rounded-circle"
-                                            style="width: 32px; height: 32px; object-fit: cover;">
-                                    @else
-                                        <i class="notifications-icon bi-exclamation-circle"></i>
-                                    @endif
+                                <div
+                                    class="notifications-icon-wrap {{ $item->status == 'Baru' ? 'bg-info' : ($item->status == 'Proses' ? 'bg-danger' : 'bg-success') }}">
+                                    @php
+                                        $icon = match ($item->status) {
+                                            'Baru' => 'bi-exclamation-circle',
+                                            'Proses' => 'bi-hourglass-split',
+                                            'Selesai' => 'bi-check-circle',
+                                            default => 'bi-question-circle',
+                                        };
+                                    @endphp
+                                    <i class="notifications-icon {{ $icon }}"></i>
                                 </div>
-                                <div>
-                                    <span>{{ $item->judul }}</span>
-                                    <p>Status: <strong>{{ $item->status . ' - ' . $item->tgl_pengaduan }}</strong></p>
+                                <div class="ms-2 flex-grow-1">
+                                    <span class="fw-bold">{{ $item->judul }}</span>
+                                    <div class="text-muted small">
+                                        <p>
+                                            {{ \Illuminate\Support\Str::limit(Str::substr($item->deskripsi, 0, 30), 30, '') }}<br>
+                                            {{ \Illuminate\Support\Str::limit(Str::substr($item->deskripsi, 30, 30), 30) }}
+                                        </p>
+                                    </div>
+                                    <div class="text-muted small">
+                                        <i class="bi bi-calendar-event me-1"></i>
+                                        {{ \Carbon\Carbon::parse($item->tgl_pengaduan)->format('d M Y H:i:s') }}
+                                    </div>
+
                                 </div>
+
                             </a>
                         </li>
                     @empty

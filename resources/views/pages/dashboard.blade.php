@@ -29,7 +29,7 @@
     <x-himbauan-layout />
 
     <div class="custom-block bg-white w-100 mt-4" id="absen-box" style="display: block;">
-        <h5 class="mb-4">History Absensi</h5>
+        <h5 class="mb-4">Silahkan Absen</h5>
         <livewire:absen-button />
 
     </div>
