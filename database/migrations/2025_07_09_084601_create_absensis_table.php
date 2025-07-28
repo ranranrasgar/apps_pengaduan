@@ -18,7 +18,6 @@ return new class extends Migration
             $table->dateTime('tgl_keluar')->nullable();
             $table->enum('status', ['h', 'i', 'a', 's', 'c', 'o', 'k']);
             $table->string('keterangan', 255)->nullable();
-
             $table->timestamps();
             $table->foreign('id_karyawan')->references('id')->on('karyawan')->onDelete('cascade')->onUpdate('cascade');
         });

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_pengaduan');
             $table->string('foto', 255);
+            $table->string('keterangan', 255)->nullable();
             $table->timestamps();
 
             $table->foreign('id_pengaduan')

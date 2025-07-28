@@ -10,8 +10,10 @@ use Filament\Facades\Filament;
 use Filament\Support\Assets\Css;
 use Filament\Support\Colors\Color;
 use Illuminate\Auth\Authenticatable;
+use Filament\Navigation\UserMenuItem;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Navigation\NavigationBuilder;
+use App\Providers\CustomUserAvatarProvider;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -26,7 +28,6 @@ use App\Filament\Resources\AbsensiResource\Widgets\GrafikAbsensi;
 use App\Filament\Resources\PengaduanResource\Widgets\GrafikPengaduan;
 use App\Filament\Resources\AbsensiResource\Widgets\GrafikAbsensiHarian;
 use App\Filament\Resources\PengaduanResource\Widgets\GrafikPengaduanPerKantor;
-use Filament\Navigation\UserMenuItem;
 
 // Import class halaman otentikasi/profil yang diperlukan
 use Filament\Pages\Auth\Register;        // Untuk pendaftaran user baru
@@ -36,19 +37,19 @@ use Filament\Pages\Auth\EditProfile;      // Untuk update profil (nama, email, p
 // Menu Side Bar
 use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
-use App\Filament\Resources\{
-    AbsensiResource,
-    KaryawanResource,
-    PenggajianResource,
-    PendidikanResource,
-    StatusPernikahanResource,
-    PengaduanJenisResource,
-    SlipGajiResource,
-    UserResource,
-    RoleResource,
-    PermissionResource,
-    RekapKehadiranResource
-};
+// use App\Filament\Resources\{
+//     AbsensiResource,
+//     KaryawanResource,
+//     PenggajianResource,
+//     PendidikanResource,
+//     StatusPernikahanResource,
+//     PengaduanJenisResource,
+//     SlipGajiResource,
+//     UserResource,
+//     RoleResource,
+//     PermissionResource,
+//     RekapKehadiranResource
+// };
 
 // use Filament\Pages\Auth\EmailVerification; // Untuk verifikasi email
 // use Filament\Pages\Auth\PasswordReset; // Tidak perlu diimpor/dipanggil langsung, sudah otomatis dengan login()
@@ -56,26 +57,29 @@ use App\Filament\Resources\{
 
 class AdminPanelProvider extends PanelProvider
 {
-
-    // public function boot(): void
-    // {
-    //     Event::listen(Verified::class, function (Verified $event) {
-    //         Auth::logout(); // Logout user setelah verifikasi
-    //         session()->flash('status', 'Email berhasil diverifikasi. Silakan login.');
-
-    //         // Gunakan redirect response eksplisit
-    //         abort(response()->redirectTo('/login'));
-    //     });
-    // }
-
     public function panel(Panel $panel): Panel
     {
         // \URL::forceScheme('https');
         return $panel
+            // ->userMenuItems([
+            //     'account' => UserMenuItem::make()
+            //         ->label('Profil Saya')
+            //         ->url(route('filament.profile.edit'))
+            //         ->icon('heroicon-o-user-circle'), // Ganti icon di sini
+
+            //     'logout' => UserMenuItem::make()
+            //         ->label('Keluar')
+            //         ->url(route('filament.auth.logout'))
+            //         ->icon('heroicon-o-arrow-left-on-rectangle'),
+            // ])
             ->default()
             ->id('admin')
             ->path('admin')
             ->login()
+
+            // Ganti avatar user di navbar
+
+            // ->avatarUrl(fn() => auth()->user()?->photo ?? null)
 
             // ->auth(fn() => auth()->check() && auth()->user()->can('access_admin_panel'))
             ->authMiddleware([
