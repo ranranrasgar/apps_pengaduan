@@ -130,6 +130,25 @@ strong {
   font-weight: var(--font-weight-bold);
 }
 
+/*---------------------------------------
+  MULTI DEVICE
+-----------------------------------------*/
+
+        @media (max-width: 767.98px) {
+            .desktop-table {
+                display: none;
+            }
+
+            .mobile-card {
+                display: block;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-card {
+                display: none;
+            }
+        }
 
 /*---------------------------------------
   SECTION
@@ -586,26 +605,43 @@ strong {
 
 .custom-block-balance {
     position: relative;
-    z-index: 1;
+    z-index: 102;
 }
 
 .btn-absen {
     position: relative;
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     z-index: 2;
+
 }
+
+/* .absen-btn {
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} */
 
 .custom-block-balance::before {
   content: "";
   background: var(--custom-btn-bg-color);
   background: #076886;
   border-radius: 10%;
-  width: 150px;
-  height: 150px;
+  width: 100px;
+  height: 90px;
   position: absolute;
-  top: -65px;
-  right: -25px;
-  transform: rotate(-25deg);
+  top: -75px;
+  right: -15px;
+  transform: rotate(-50deg);
   /* position: relative; */
+  z-index: 1;
 }
 
 .custom-block-balance::after {
@@ -614,13 +650,13 @@ strong {
   background: #ffa500;
   border-radius: 10%;
   width: 100px;
-  height: 100px;
+  height: 50px;
   position: absolute;
-  top: -10px;
-  right: -10px;
-  transform: rotate(-10deg);
+  top: -20px;
+  right: -20px;
+  transform: rotate(-50deg);
   /* position: relative; */
-  z-index: 1;
+  z-index: 0;
 }
 
 .custom-block-edit-icon {

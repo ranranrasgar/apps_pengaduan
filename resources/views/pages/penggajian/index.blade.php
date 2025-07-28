@@ -14,6 +14,7 @@
             <thead>
                 <tr>
                     <th>No</th>
+                    <th>NRP</th>
                     <th>Nama Karyawan</th>
                     <th>Kantor</th>
                     <th>Bulan</th>
@@ -25,7 +26,8 @@
                 @forelse ($karyawans as $karyawan)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $karyawan->user->name ?? '-' }}</td>
+                        <td>{{ $karyawan->nrp ?? '-' }}</td>
+                        <td>{{ $karyawan->nama ?? '-' }}</td>
                         <td>{{ $karyawan->kantor->nama ?? '-' }}</td>
                         <td>{{ \Carbon\Carbon::parse($karyawan->created_at)->translatedFormat('F Y') }}</td>
                         <td>
@@ -58,39 +60,58 @@
     {{-- Mobile Card View --}}
     <div class="mobile-card">
         @forelse ($karyawans as $karyawan)
-            <div class="card mb-3">
+            @php
+                $startDate = request()->query('start_date') ?? now()->startOfMonth()->toDateString();
+                $endDate = request()->query('end_date') ?? now()->endOfMonth()->toDateString();
+            @endphp
+
+            <div class="card mb-3 shadow-sm border-0 rounded-3">
                 <div class="card-body">
-                    <h6 class="card-title mb-2">{{ $karyawan->user->name ?? '-' }}</h6>
-                    <p class="card-text mb-1">
-                        <strong>Kantor:</strong> {{ $karyawan->kantor->nama ?? '-' }}
-                    </p>
-                    <p class="card-text mb-1">
-                        <strong>Bulan:</strong>
-                        {{ \Carbon\Carbon::parse($karyawan->created_at)->translatedFormat('F Y') }}
-                    </p>
-                    <p class="card-text mb-1">
-                        <strong>Status:</strong>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h6 class="mb-1 fw-bold">{{ $karyawan->nama ?? '-' }}</h6>
+                            <p class="mb-0 text-muted">NRP: {{ $karyawan->nrp ?? '-' }}</p>
+                            <p class="mb-0 text-muted">Kantor: {{ $karyawan->kantor->nama ?? '-' }}</p>
+                            <p class="mb-1 text-muted">
+                                Bulan: {{ \Carbon\Carbon::parse($karyawan->created_at)->translatedFormat('F Y') }}
+                            </p>
+                        </div>
+                        <div>
+                            @if ($karyawan->file_slip_gaji)
+                                <span class="badge bg-success">Tersedia</span>
+                            @else
+                                <span class="badge bg-secondary">Tidak Ada</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
                         @if ($karyawan->file_slip_gaji)
-                            <span class="badge bg-success">Tersedia</span>
+                            <a href="{{ asset('storage/' . $karyawan->file_slip_gaji) }}" target="_blank"
+                                class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download me-1"></i> Download Slip Gaji
+                            </a>
+                            {{-- <a href="{{ asset('storage/' . $karyawan->file_slip_gaji) }}" target="_blank"
+                                class="btn btn-sm btn-primary">
+                                <i class="bi bi-download"></i> Download
+                            </a> --}}
                         @else
-                            <span class="badge bg-secondary">Tidak Ada</span>
+                            <span class="text-muted small">Slip gaji belum tersedia.</span>
                         @endif
-                    </p>
 
-                    @if ($karyawan->file_slip_gaji)
-                        <a href="{{ asset('storage/' . $karyawan->file_slip_gaji) }}" target="_blank"
-                            class="btn btn-sm btn-primary">
-                            <i class="bi bi-download"></i> Download
+                        <a href="{{ route('absensi.detail.export', [
+                            'karyawan' => $karyawan->id,
+                            'start_date' => $startDate,
+                            'end_date' => $endDate,
+                        ]) }}"
+                            class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> Detail Absen
                         </a>
-                    @else
-                        <span class="text-muted">-</span>
-                    @endif
-
-
+                    </div>
                 </div>
             </div>
         @empty
-            <div class="text-center">Tidak ada data slip gaji.</div>
+            <div class="alert alert-info text-center">Tidak ada data slip gaji.</div>
         @endforelse
     </div>
 @endsection

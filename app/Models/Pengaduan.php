@@ -22,6 +22,7 @@ class Pengaduan extends Model
         'lokasi',
         'id_jns_pengaduan',
         'status',
+        'is_active',
     ];
 
     /**

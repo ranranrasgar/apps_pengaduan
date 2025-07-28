@@ -25,27 +25,7 @@
         href="{{ asset('fe/css/tooplate-mini-finance.css') }}?v={{ filemtime(public_path('fe/css/tooplate-mini-finance.css')) }}"
         rel="stylesheet">
 
-
     {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
-
-
-    <style>
-        @media (max-width: 767.98px) {
-            .desktop-table {
-                display: none;
-            }
-
-            .mobile-card {
-                display: block;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .mobile-card {
-                display: none;
-            }
-        }
-    </style>
 
     <!-- PWA Setup -->
     <link rel="manifest" href="/manifest.webmanifest">
@@ -137,6 +117,7 @@
                 <div class="row my-2">
                     <div class="col-12">
                         <div class="custom-block bg-white p-4 rounded shadow-sm">
+
                             @yield('content')
 
                         </div>
@@ -166,6 +147,13 @@
             }
         });
     </script>
+    <script>
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        tooltipTriggerList.map(function(tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+
 
     {{-- <script>
         document.addEventListener('DOMContentLoaded', function() {

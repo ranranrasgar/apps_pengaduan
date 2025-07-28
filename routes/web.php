@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Himbauan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\HomeController;
@@ -39,6 +41,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/bantuan', function () {
         return view('pages.help');
     })->name('bantuan');
+
+    // Show himbauan di semua halaman selama tidak di close
+    // dan akan muncul lagi setelah 1 menit
+    Route::post('/himbauan/dismiss', function () {
+        session()->put('himbauan_dismissed_at', now());
+        return back();
+    })->name('himbauan.dismiss');
+
+    // Ketika di klik himbauan
+    Route::get('/himbauan/{id}', function ($id) {
+        $himbauan = \App\Models\Himbauan::findOrFail($id);
+        return view('components.himbauan-detail', compact('himbauan'));
+    })->name('himbauan.show');
+
 
     /**
      * Pelaporan (Pengaduan) Routes

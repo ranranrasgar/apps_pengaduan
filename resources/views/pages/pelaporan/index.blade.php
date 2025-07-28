@@ -222,15 +222,18 @@
 
     <div class="mobile-card">
         @forelse ($data as $row)
-            <div class="card mb-3">
-                @if ($row->relasifoto->count())
-                    <div class="col-md-6 mb-3 mb-md-0">
-                        <div id="carouselFoto{{ $row->id }}" class="carousel slide" data-bs-ride="carousel">
-                            <div class="carousel-inner rounded">
+            <div class="row mb-3">
+                {{-- BAGIAN GAMBAR --}}
+                {{-- @if ($row->relasifoto->count())
+                    <div class="col-lg-7 mb-4">
+                        <div id="carouselFoto{{ $row->id }}" class="carousel slide shadow rounded overflow-hidden"
+                            data-bs-ride="carousel">
+                            <div class="carousel-inner">
                                 @foreach ($row->relasifoto as $key => $foto)
-                                    <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
+                                    <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
                                         <img src="{{ asset('storage/' . $foto->foto) }}" class="d-block w-100 img-fluid"
-                                            style="object-fit: cover; max-height: 400px" alt="Foto Pengaduan">
+                                            style="object-fit: contain; max-height: 70vh; width: auto; margin: 0 auto;"
+                                            alt="Foto Pengaduan">
                                     </div>
                                 @endforeach
                             </div>
@@ -238,46 +241,187 @@
                             @if ($row->relasifoto->count() > 1)
                                 <button class="carousel-control-prev" type="button"
                                     data-bs-target="#carouselFoto{{ $row->id }}" data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"
+                                        aria-hidden="true"></span>
                                     <span class="visually-hidden">Sebelumnya</span>
                                 </button>
                                 <button class="carousel-control-next" type="button"
                                     data-bs-target="#carouselFoto{{ $row->id }}" data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="carousel-control-next-icon bg-dark rounded-circle p-2"
+                                        aria-hidden="true"></span>
                                     <span class="visually-hidden">Berikutnya</span>
                                 </button>
                             @endif
                         </div>
                     </div>
+                @endif --}}
+
+                <div class="col-lg-5">
+                    <div class="card shadow-sm rounded-1 border-0">
+                        <div class="card-body">
+                            @if ($row->relasifoto->count())
+                                <div class="col-lg-7 mb-4">
+                                    <div id="carouselFoto{{ $row->id }}"
+                                        class="carousel slide shadow rounded overflow-hidden" data-bs-ride="carousel">
+                                        <div class="carousel-inner">
+                                            @foreach ($row->relasifoto as $key => $foto)
+                                                <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
+                                                    <img src="{{ asset('storage/' . $foto->foto) }}"
+                                                        class="d-block w-100 img-fluid"
+                                                        style="object-fit: contain; max-height: 70vh; width: auto; margin: 0 auto;"
+                                                        alt="Foto Pengaduan">
+                                                </div>
+                                            @endforeach
+                                        </div>
+
+                                        @if ($row->relasifoto->count() > 1)
+                                            <button class="carousel-control-prev" type="button"
+                                                data-bs-target="#carouselFoto{{ $row->id }}" data-bs-slide="prev">
+                                                <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"
+                                                    aria-hidden="true"></span>
+                                                <span class="visually-hidden">Sebelumnya</span>
+                                            </button>
+                                            <button class="carousel-control-next" type="button"
+                                                data-bs-target="#carouselFoto{{ $row->id }}" data-bs-slide="next">
+                                                <span class="carousel-control-next-icon bg-dark rounded-circle p-2"
+                                                    aria-hidden="true"></span>
+                                                <span class="visually-hidden">Berikutnya</span>
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endif
+                            <h5 class="card-title mb-4 fw-semibold text-primary">
+                                <i class="bi bi-clipboard-check me-2"></i> {{ $row->judul }}
+                            </h5>
+
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-hash me-2 text-secondary"></i>
+                                <div>
+                                    <div class="small text-muted">No Laporan</div>
+                                    <div class="fw-bold">{{ $row->no_pengaduan }}</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-person-circle me-2 text-secondary"></i>
+                                <div>
+                                    <div class="small text-muted">Karyawan</div>
+                                    <div class="fw-bold">{{ $row->karyawan->nama ?? '-' }}</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-tag me-2 text-secondary"></i>
+                                <div>
+                                    <div class="small text-muted">Jenis Pengaduan</div>
+                                    <div class="fw-bold">{{ $row->jenis_pengaduan->nama ?? '-' }}</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-calendar-event me-2 text-secondary"></i>
+                                <div>
+                                    <div class="small text-muted">Tanggal</div>
+                                    <div class="fw-bold">
+                                        {{ \Carbon\Carbon::parse($row->tgl_pengaduan)->format('d-m-Y') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-chat-left-text me-2 text-secondary"></i>
+                                <div>
+                                    <div class="small text-muted">Deskripsi</div>
+                                    <div class="fw-bold">{{ $row->deskripsi ?? '-' }}</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-2">
+                                @if ($row->status === 'Baru')
+                                    <span class="badge bg-primary">{{ $row->status }}</span>
+                                @elseif ($row->status === 'Proses')
+                                    <span class="badge bg-warning text-dark">{{ $row->status }}</span>
+                                @elseif ($row->status === 'Selesai')
+                                    <span class="badge bg-success">{{ $row->status }}</span>
+                                @else
+                                    <span class="badge bg-secondary">{{ $row->status }}</span>
+                                @endif
+                            </div>
+
+                            <div class="d-flex gap-2 mt-3">
+                                @if ($row->status == 'Baru' || $row->status == 'Proses')
+                                    <a href="{{ route('pelaporan.edit', $row->id) }}"
+                                        class="btn btn-sm btn-outline-primary w-100">
+                                        Edit
+                                    </a>
+                                @else
+                                    {{-- <button class="btn btn-sm btn-outline-primary" disabled>Edit</button> --}}
+                                @endif
+
+                                @if ($row->status == 'Baru')
+                                    <form action="{{ route('pelaporan.destroy', $row->id) }}" method="POST"
+                                        class="w-100" onsubmit="return confirm('Yakin hapus data ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">Hapus</button>
+                                    </form>
+                                @else
+                                    {{-- <button class="btn btn-sm btn-outline-danger" disabled>Hapus</button> --}}
+                                    {{-- <a href="{{ route('absensi.detail.export', [
+                                        'karyawan' => $karyawan->id,
+                                        'start_date' => $startDate,
+                                        'end_date' => $endDate,
+                                    ]) }}"
+                                        class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-file-earmark-pdf me-1"></i> Detail Absen
+                                    </a> --}}
+                                @endif
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            {{-- <div class="card mb-3 shadow-sm rounded-3 overflow-hidden">
+                @if ($row->relasifoto->count())
+                    <div id="carouselFoto{{ $row->id }}" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            @foreach ($row->relasifoto as $key => $foto)
+                                <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
+                                    <img src="{{ asset('storage/' . $foto->foto) }}" class="d-block w-100"
+                                        style="object-fit: cover; height: 200px;" alt="Foto Pengaduan">
+                                </div>
+                            @endforeach
+                        </div>
+                        @if ($row->relasifoto->count() > 1)
+                            <button class="carousel-control-prev" type="button"
+                                data-bs-target="#carouselFoto{{ $row->id }}" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                                <span class="visually-hidden">Sebelumnya</span>
+                            </button>
+                            <button class="carousel-control-next" type="button"
+                                data-bs-target="#carouselFoto{{ $row->id }}" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                                <span class="visually-hidden">Berikutnya</span>
+                            </button>
+                        @endif
+                    </div>
                 @endif
-                <div class="card-body">
-                    <h6 class="card-title mb-2">{{ $row->judul }}</h6>
 
-                    <p>
-                        <span class="text-muted small">
-                            {{ $row->no_pengaduan }}
-                        </span>
-                    </p>
+                <div class="card-body py-3 px-4">
+                    <h6 class="card-title fw-bold mb-1">{{ $row->judul }}</h6>
+                    <p class="text-muted mb-1 small">{{ $row->no_pengaduan }}</p>
+                    <p class="text-muted small">{{ $row->deskripsi }}</p>
 
-                    <p>
-                        <span class="text-muted small">{{ $row->deskripsi }}</span>
-                    </p>
+                    <div class="d-flex justify-content-between mt-2">
+                        <span class="text-muted small">{{ $row->jenis_pengaduan->nama ?? '-' }}</span>
+                        <span
+                            class="text-muted small">{{ \Carbon\Carbon::parse($row->tgl_pengaduan)->format('d-m-Y H:i') }}</span>
+                    </div>
 
-
-
-                    <p class="card-text mb-1">
-                        <span class="text-muted small">
-                            {{ $row->jenis_pengaduan->nama ?? '-' }}
-                        </span>
-
-                    </p>
-                    <p>
-                        <span class="text-muted small">
-                            {{ \Carbon\Carbon::parse($row->tgl_pengaduan)->format('d-m-Y H:i:s') }}
-                        </span>
-                    </p>
-                    <p>
-                        {{-- Tombol Aksi --}}
+                    <div class="mt-2">
                         @if ($row->status === 'Baru')
                             <span class="badge bg-primary">{{ $row->status }}</span>
                         @elseif ($row->status === 'Proses')
@@ -287,11 +431,13 @@
                         @else
                             <span class="badge bg-secondary">{{ $row->status }}</span>
                         @endif
-                    </p>
+                    </div>
+
                     <div class="d-flex gap-2 mt-3">
                         @if ($row->status == 'Baru' || $row->status == 'Proses')
-                            <a href="{{ route('pelaporan.edit', $row->id) }}"
-                                class="btn btn-sm btn-warning w-100">Edit</a>
+                            <a href="{{ route('pelaporan.edit', $row->id) }}" class="btn btn-sm btn-warning w-100">
+                                Edit
+                            </a>
                         @else
                             <button class="btn btn-sm btn-secondary w-100" disabled>Edit</button>
                         @endif
@@ -307,12 +453,13 @@
                             <button class="btn btn-sm btn-secondary w-100" disabled>Hapus</button>
                         @endif
                     </div>
-
                 </div>
-            </div>
+            </div> --}}
         @empty
-            <div class="text-center">Tidak ada data Laporan.</div>
+            <div class="text-center text-muted">Tidak ada data Laporan.</div>
         @endforelse
     </div>
+
+
 
 @endsection

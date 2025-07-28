@@ -20,6 +20,7 @@
     <div class="navbar-nav me-lg-2">
         <div class="nav-item text-nowrap d-flex align-items-center">
 
+
             {{-- Notifikasi --}}
             <div class="dropdown ps-3">
                 <a class="nav-link dropdown-toggle text-center" href="#" role="button" data-bs-toggle="dropdown"
@@ -33,7 +34,30 @@
 
                 <ul class="dropdown-menu dropdown-menu-lg-end notifications-block-wrap bg-white shadow"
                     aria-labelledby="navbarLightDropdownMenuLink">
+                    {{-- Notifikasi Himbauan --}}
                     <small>Notifikasi</small>
+                    @if ($dataHimbauan)
+                        <li class="notifications-block border-bottom pb-2 mb-2">
+                            <a class="dropdown-item d-flex align-items-center"
+                                href="{{ route('himbauan.show', $dataHimbauan->id) }}">
+                                <div class="notifications-icon-wrap bg-warning">
+                                    @if ($dataHimbauan->gambar)
+                                        <img src="{{ asset('storage/' . $dataHimbauan->gambar) }}"
+                                            class="img-fluid rounded-circle"
+                                            style="width: 32px; height: 32px; object-fit: cover;">
+                                    @else
+                                        <i class="notifications-icon bi-megaphone"></i>
+                                    @endif
+                                </div>
+                                <div>
+                                    <span class="fw-bold">Himbauan</span>
+                                    <p>{{ Str::limit($dataHimbauan->isi, 50) }}</p>
+                                </div>
+                            </a>
+                        </li>
+                    @endif
+
+                    {{-- <small>Info Pelaporan</small> --}}
                     {{-- pengaduanNotif di kriim dari AppServiceProvider --}}
                     @forelse ($pengaduanNotif as $item)
                         <li class="notifications-block border-bottom pb-2 mb-2">

@@ -43,14 +43,20 @@ class AbsensiResource extends Resource
         return $form
             ->schema([
 
+                // Select::make('id_karyawan')
+                //     ->relationship('karyawan', 'nama')
+                //     ->required()
+                //     ->visible()
+                //     ->preload()
+                //     ->searchable()
+                //     ->label('Karyawan')
+                //     ->placeholder('Pilih Karyawan'),
                 Select::make('id_karyawan')
                     ->relationship('karyawan', 'nama')
-                    ->required()
-                    ->preload()
-                    ->searchable()
-                    ->label('Karyawan')
-                    ->placeholder('Pilih Karyawan'),
-                DateTimePicker::make('tgl_masuk'),
+                    ->disabled(),
+
+                DateTimePicker::make('tgl_masuk')
+                    ->disabled(),
                 DateTimePicker::make('tgl_keluar'),
                 Select::make('status')
                     ->options([
@@ -58,6 +64,9 @@ class AbsensiResource extends Resource
                         'i' => 'Izin',
                         'a' => 'Alfa',
                         's' => 'Sakit',
+                        'c' => 'Cuti',
+                        'o' => 'Off',
+                        'k' => 'Induksi',
                     ])
                     ->required(),
                 TextInput::make('keterangan'),
@@ -73,8 +82,8 @@ class AbsensiResource extends Resource
                     ->label('No')
                     ->width(10)
                     ->rowIndex(), // Nomor urut otomatis
-                TextColumn::make('karyawan.nik')
-                    ->label('NIK')
+                TextColumn::make('karyawan.nrp')
+                    ->label('NRP')
                     ->sortable(),
                 TextColumn::make('karyawan.nama')
                     ->label('Nama')
@@ -92,6 +101,9 @@ class AbsensiResource extends Resource
                         'i' => 'info',       // Biru muda → Izin
                         'a' => 'danger',     // Merah → Alfa
                         's' => 'warning',    // Orange → Sakit
+                        'c' => 'primary',    // Biru → Cuti
+                        'o' => 'danger',     // Merah → Off
+                        'k' => 'info',    // Orange → Induksi
                         default => 'gray',
                     })
                     ->formatStateUsing(fn($state) => match ($state) {
@@ -99,6 +111,9 @@ class AbsensiResource extends Resource
                         'i' => 'Izin',
                         'a' => 'Alfa',
                         's' => 'Sakit',
+                        'c' => 'Cuti',
+                        'o' => 'Off',
+                        'k' => 'Induksi',
                         default => $state,
                     }),
             ])

@@ -80,6 +80,9 @@
                                 'i' => 'Izin',
                                 'a' => 'Alfa',
                                 's' => 'Sakit',
+                                'c' => 'Cuti',
+                                'o' => 'Off',
+                                'k' => 'Induksi',
                             ];
                         @endphp
                         {{ $statusMap[$absen->status] ?? $absen->status }}

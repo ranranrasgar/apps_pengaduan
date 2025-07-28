@@ -16,11 +16,9 @@
         <h5 class="mb-1">{{ $nama }}</h5>
         <p class="text-muted mb-1">NRP: {{ $karyawan->nrp }}</p>
         <p class="text-muted mb-1">{{ $email }}</p>
-        <p class="text-muted mb-1">{{ $karyawan->kantor->nama }}</p>
-        {{-- <p class="text-muted mb-1">{{ $karyawan->kantor->kota }}</p> --}}
-
-
-
+        <p class="text-muted mb-1"><strong>Under {{ Str::upper($karyawan->kantor->nama) }} </strong> </p>
+        {{-- // str to apper case --}}
+        {{-- <p class="text-muted mb-1">{{ ucwords($karyawan->kantor->kota) }}</p> --}}
         {{-- @if ($karyawan->no_hp)
                     <a href="https://wa.me/62{{ $karyawan->no_hp }}?text=Assalamualaikum.." target="_blank"
                         class="text-muted mb-1">
@@ -28,9 +26,13 @@
                     </a>
                 @endif --}}
     </div>
+    <x-himbauan-layout />
 
-    <livewire:absen-button />
+    <div class="custom-block bg-white w-100 mt-4" id="absen-box" style="display: block;">
+        <h5 class="mb-4">History Absensi</h5>
+        <livewire:absen-button />
 
+    </div>
 
     {{-- History Absensi --}}
     <div class="custom-block bg-white w-100 mt-4" id="history-box" style="display: none;">
@@ -61,6 +63,18 @@
                                         Alfa
                                     @break
 
+                                    @case('c')
+                                        Cuti
+                                    @break
+
+                                    @case('o')
+                                        Off
+                                    @break
+
+                                    @case('k')
+                                        Induksi
+                                    @break
+
                                     @default
                                         {{ ucfirst($absen->status) }}
                                 @endswitch
@@ -70,7 +84,7 @@
                         @if ($absen->tgl_keluar)
                             <small>Keluar: {{ \Carbon\Carbon::parse($absen->tgl_keluar)->format('H:i') }}</small>
                         @else
-                            <small>Belum Keluar</small>
+                            {{-- <small>-</small> --}}
                         @endif
                     </li>
                 @endforeach
@@ -80,12 +94,7 @@
 
     {{-- Bottom Menu --}}
     <div class="custom-block custom-block-bottom d-flex flex-wrap w-100 justify-content-around mt-4">
-        <div class="custom-block-bottom-item text-center">
-            <a href="#" class="d-flex flex-column align-items-center" id="btn-absen">
-                <i class="custom-block-icon bi-wallet fs-4"></i>
-                <small>Absensi</small>
-            </a>
-        </div>
+
         <div class="custom-block-bottom-item text-center">
             <a href="{{ route('pelaporan.create') }}" class="d-flex flex-column align-items-center">
                 <i class="custom-block-icon bi-upc-scan fs-4"></i>
@@ -99,11 +108,18 @@
             </a>
         </div>
         <div class="custom-block-bottom-item text-center">
+            <a href="#" class="d-flex flex-column align-items-center" id="btn-absen">
+                <i class="custom-block-icon bi-wallet fs-4"></i>
+                <small>Absensi</small>
+            </a>
+        </div>
+        <div class="custom-block-bottom-item text-center">
             <a href="#" class="d-flex flex-column align-items-center" id="btn-history">
                 <i class="custom-block-icon bi-arrow-down fs-4"></i>
                 <small>History</small>
             </a>
         </div>
+
     </div>
 
 

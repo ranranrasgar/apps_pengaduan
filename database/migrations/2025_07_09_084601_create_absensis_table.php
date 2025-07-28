@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('id_karyawan');
             $table->dateTime('tgl_masuk');
             $table->dateTime('tgl_keluar')->nullable();
-            $table->enum('status', ['h', 'i', 'a', 's']);
+            $table->enum('status', ['h', 'i', 'a', 's', 'c', 'o', 'k']);
             $table->string('keterangan', 255)->nullable();
 
             $table->timestamps();

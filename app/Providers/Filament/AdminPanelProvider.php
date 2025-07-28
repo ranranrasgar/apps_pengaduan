@@ -100,6 +100,11 @@ class AdminPanelProvider extends PanelProvider
                                 ->visible(fn() => Filament::auth()->user()?->can('view_pengaduan'))
                                 ->url(fn() => route('filament.admin.resources.data-pelaporan.index'))
                                 ->icon('heroicon-o-video-camera-slash'),
+
+                            NavigationItem::make('Himbauan')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_himbauan'))
+                                ->url(fn() => route('filament.admin.resources.data-himbauan.index'))
+                                ->icon('heroicon-o-rectangle-stack'),
                         ]),
 
                     NavigationGroup::make('Kepegawaian')

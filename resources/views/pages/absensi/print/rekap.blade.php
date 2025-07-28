@@ -50,6 +50,19 @@
                 <td>Sakit</td>
                 <td>{{ $sakit }}</td>
             </tr>
+            <tr>
+                <td>Cuti</td>
+                <td>{{ $cuti }}</td>
+            </tr>
+
+            <tr>
+                <td>Off</td>
+                <td>{{ $off }}</td>
+            </tr>
+            <tr>
+                <td>Induksi</td>
+                <td>{{ $induksi }}</td>
+            </tr>
         </tbody>
     </table>
 </body>

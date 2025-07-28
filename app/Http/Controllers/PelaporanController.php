@@ -71,6 +71,13 @@ class PelaporanController extends Controller
 
     public function show($id)
     {
+        $pengaduan = Pengaduan::findOrFail($id);
+
+        // Update is_active jadi false (0) saat dibuka
+        if ($pengaduan->is_active) {
+            $pengaduan->update(['is_active' => false]);
+        }
+
         $data = Pengaduan::with('jenis_pengaduan', 'relasifoto', 'karyawan')->findOrFail($id);
         return view('pages.pelaporan.show', compact('data'));
     }

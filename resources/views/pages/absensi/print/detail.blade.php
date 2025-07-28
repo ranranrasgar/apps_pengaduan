@@ -40,11 +40,13 @@
 
 <body>
 
-    <h2>Rekap Kehadiran Karyawan</h2>
+    <h2>DATA KEHADIRAN</h2>
 
     <div class="info">
-        <p><strong>NIK :</strong> {{ $karyawan->nik }}</p>
+        <p><strong>NRP :</strong> {{ $karyawan->nrp }}</p>
         <p><strong>Nama :</strong> {{ $karyawan->nama }}</p>
+        <p><strong>Under :</strong> {{ $karyawan->kantor->nama }}</p>
+
         <p><strong>Periode :</strong> {{ \Carbon\Carbon::parse($start_date)->format('d/m/Y') }} s/d
             {{ \Carbon\Carbon::parse($end_date)->format('d/m/Y') }}</p>
     </div>
@@ -77,6 +79,9 @@
                                 'i' => 'Izin',
                                 'a' => 'Alfa',
                                 's' => 'Sakit',
+                                'c' => 'Cuti',
+                                'o' => 'Off',
+                                'k' => 'Induksi',
                             ];
                         @endphp
                         {{ $statusMap[$absen->status] ?? $absen->status }}

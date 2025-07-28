@@ -9,10 +9,18 @@ use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Facades\Filament;
 use Filament\Resources\Resource;
+use Filament\Forms\Components\Card;
+use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Split;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
+use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Tables\Columns\BooleanColumn;
 use Filament\Tables\Enums\ActionsPosition;
 use Filament\Forms\Components\Actions\Action;
@@ -23,13 +31,6 @@ class KaryawanResource extends Resource
     protected static ?string $model = Karyawan::class;
 
     // protected static ?string $navigationIcon = 'heroicon-o-identification';
-    // protected static ?string $navigationLabel = 'Karyawan';
-
-    // protected static ?string $slug = 'data-karyawan';
-    // protected static ?string $pluralModelLabel = 'Data Karyawan';
-    // protected static ?string $navigationGroup = 'Karyawan';
-    // protected static ?int $navigationShort = 11;
-
     protected static ?string $slug = 'data-karyawan';
     protected static ?string $pluralModelLabel = 'Data Karyawan';
 
@@ -37,99 +38,85 @@ class KaryawanResource extends Resource
     // {
     //     return Filament::auth()->user()?->can('view_pengaduan');
     // }
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
+                Grid::make()
+                    ->columns([
+                        'md' => 2,
+                        'lg' => 3,
+                        'xl' => 3,
+                    ])
+                    ->schema([
 
-                Forms\Components\TextInput::make('nama')
-                    ->required()
-                    ->maxLength(100),
-                Forms\Components\TextInput::make('nik')
-                    ->required()
-                    ->maxLength(16)
-                    ->unique(ignoreRecord: true),
-                Forms\Components\TextInput::make('nrp')
-                    ->required()
-                    ->maxLength(20)
-                    ->unique(ignoreRecord: true),
-                // Select::make('id_jabatan')
-                //     ->relationship('jabatan', 'nama')
-                //     ->required()
-                Select::make('id_jabatan')
-                    ->relationship('jabatan', 'nama')
-                    ->createOptionForm([
-                        Forms\Components\TextInput::make('nama')->required(),
+                        // KIRI: FORM IDENTITAS
+                        Card::make([
+                            // Isi field-field identitas di sini...
+                            Forms\Components\TextInput::make('nama')->required()->maxLength(100),
+                            Forms\Components\TextInput::make('nik')->required()->maxLength(16)->unique(ignoreRecord: true),
+                            Forms\Components\TextInput::make('nrp')->required()->maxLength(20)->unique(ignoreRecord: true),
+                            Select::make('id_kantor')->label('Under')->relationship('kantor', 'nama')->required(),
+                            Select::make('id_jabatan')->relationship('jabatan', 'nama')
+                                ->createOptionForm([
+                                    Forms\Components\TextInput::make('nama')->required(),
+                                ]),
+                            Forms\Components\TextInput::make('lokasi_kerja'),
+                            Forms\Components\DatePicker::make('tanggal_masuk'),
+                            Forms\Components\TextInput::make('no_hp')->prefix('+62')->required()->maxLength(100),
+                            Forms\Components\TextInput::make('email')->email()->maxLength(100),
+                            Forms\Components\DatePicker::make('tanggal_lahir'),
+                            Forms\Components\Select::make('jenis_kelamin')->options([
+                                'L' => 'Laki-laki',
+                                'P' => 'Perempuan',
+                            ])->required(),
+                            Select::make('id_status_pernikahan')->relationship('status_pernikahan', 'nama')->required(),
+                            Select::make('id_pendidikan')->relationship('pendidikan', 'nama')->required(),
+                            Select::make('agama')->options([
+                                'Islam' => 'Islam',
+                                'Kristen' => 'Kristen',
+                                'Hindu' => 'Hindu',
+                                'Budha' => 'Budha',
+                                'Konghucu' => 'Konghucu',
+                                'Lainnya' => 'Lainnya',
+                            ])->required(),
+                            Forms\Components\TextInput::make('no_bpjs_tk'),
+                            Forms\Components\TextInput::make('no_bpjs_kes'),
+                            Forms\Components\Textarea::make('alamat'),
+                            Forms\Components\TextInput::make('kota'),
+                            Forms\Components\TextInput::make('no_rekening'),
+                            Select::make('id_user')
+                                ->relationship('user', 'name')
+                                ->required()
+                                ->preload()
+                                ->searchable()
+                                ->label('User')
+                                ->placeholder('Pilih User'),
+                            Forms\Components\Toggle::make('is_active')->default(true),
+                        ])
+                            ->columns(3)
+                            ->columnSpan(2), // <== WAJIB agar hanya setengah layar
+
+                        // KANAN: FOTO
+                        Card::make([
+                            FileUpload::make('foto')
+                                ->label('Foto Karyawan')
+                                ->image()
+                                ->disk('public')
+                                ->directory('karyawan_fotos')
+                                ->imagePreviewHeight('350')
+                                ->panelAspectRatio('1:1')
+                                ->panelLayout('integrated'),
+                        ])->columnSpan(1), // <== WAJIB agar hanya setengah layar
+
                     ]),
-
-                Forms\Components\TextInput::make('lokasi_kerja'),
-
-                Forms\Components\TextInput::make('no_hp')
-                    ->prefix('+62')
-                    ->required()
-                    ->maxLength(100),
-                Forms\Components\TextInput::make('email')
-                    ->email()
-                    ->required()
-                    ->maxLength(100)
-                    ->unique(ignoreRecord: true),
-                Forms\Components\DatePicker::make('tanggal_lahir')
-                    ->required(),
-                Forms\Components\Select::make('jenis_kelamin')
-                    ->options([
-                        'L' => 'Laki-laki',
-                        'P' => 'Perempuan',
-                    ])
-                    ->required(),
-
-                Select::make('id_status_pernikahan')
-                    ->relationship('status_pernikahan', 'nama')
-                    ->required(),
-                Select::make('id_pendidikan')
-                    ->relationship('pendidikan', 'nama')
-                    ->required(),
-
-                Select::make('agama')
-                    ->options([
-                        'Islam' => 'Islam',
-                        'Kristen' => 'Kristen',
-                        'Hindu' => 'Hindu',
-                        'Budha' => 'Budha',
-                        'Konghucu' => 'Konghucu',
-                        'Lainnya' => 'Lainnya',
-                    ])
-                    ->required(),
-
-                Select::make('id_kantor')
-                    ->label('Under')
-                    ->relationship('kantor', 'nama')
-                    ->required(),
-                Forms\Components\TextInput::make('no_bpjs_tk'),
-                Forms\Components\TextInput::make('no_bpjs_kes'),
-                Forms\Components\Textarea::make('alamat')
-                    ->required(),
-                Forms\Components\TextInput::make('kota'),
-                Forms\Components\TextInput::make('no_rekening'),
-                Forms\Components\Select::make('id_user')
-                    ->relationship('user', 'name')
-                    ->required()
-                    ->preload()
-                    ->searchable()
-                    ->label('User') // Assuming 'name' is the field in the User model you want to display
-                    ->placeholder('Pilih User'),
-                Forms\Components\FileUpload::make('foto')
-                    ->image()
-                    ->disk('public')
-                    ->directory('karyawan_fotos')
-                    ->nullable(),
-                Forms\Components\Toggle::make('is_active')
-                    ->default(true),
-            ])->columns([
-                'lg' => 3,
-                'md' => 2,
-                'sm' => 1,
             ]);
     }
+
+
+
+
 
     public static function table(Table $table): Table
     {
@@ -137,17 +124,17 @@ class KaryawanResource extends Resource
             ->recordUrl(null)
             ->columns([
 
-
+                TextColumn::make('id')
+                    ->label('No')
+                    ->width(10)
+                    ->rowIndex(), // Nomor urut otomatis
                 ImageColumn::make('foto')
                     ->circular()
                     ->label(false)
                     ->defaultImageUrl(asset('/storage/karyawan_fotos/no_image.jpg')),
                 // TextColumn::make('nik')
                 //     ->sortable(),
-                TextColumn::make('id')
-                    ->label('No')
-                    ->width(10)
-                    ->rowIndex(), // Nomor urut otomatis
+
 
                 TextColumn::make('nama')
                     ->searchable()

@@ -36,4 +36,10 @@ class Kantor extends Model
     {
         return $this->hasMany(Karyawan::class, 'id_kantor');
     }
+
+    // Relasi dengan Himbauan
+    public function himbauan()
+    {
+        return $this->hasMany(Himbauan::class, 'id_under');
+    }
 }

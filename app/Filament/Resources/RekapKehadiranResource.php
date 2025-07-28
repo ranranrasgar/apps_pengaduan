@@ -69,6 +69,18 @@ class RekapKehadiranResource extends Resource
                 Tables\Columns\TextColumn::make('sakit_count')
                     ->label('Sakit')
                     ->getStateUsing(fn($record) => $record->absensi?->where('status', 's')->count() ?? 0),
+                Tables\Columns\TextColumn::make('cuti_count')
+                    ->label('Cuti')
+                    ->getStateUsing(fn($record) => $record->absensi?->where('status', 'c')->count() ?? 0),
+
+                Tables\Columns\TextColumn::make('off_count')
+                    ->label('Off')
+                    ->getStateUsing(fn($record) => $record->absensi?->where('status', 'o')->count() ?? 0),
+
+                Tables\Columns\TextColumn::make('kegiatan_count')
+                    ->label('Induksi')
+                    ->getStateUsing(fn($record) => $record->absensi?->where('status', 'k')->count() ?? 0),
+
             ])
             ->filters([
                 Tables\Filters\Filter::make('Periode')

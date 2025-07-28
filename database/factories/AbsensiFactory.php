@@ -23,7 +23,7 @@ class AbsensiFactory extends Factory
             'id_karyawan' => null, // diisi nanti di seeder
             'tgl_masuk' => $this->faker->dateTimeBetween('-1 month', 'now'),
             'tgl_keluar' => null,
-            'status' => $this->faker->randomElement(['h', 'i', 'a', 's']),
+            'status' => $this->faker->randomElement(['h', 'i', 'a', 's', 'c', 'o', 'k']),
             'keterangan' => $this->faker->sentence(),
         ];
     }

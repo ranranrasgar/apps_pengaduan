@@ -23,12 +23,19 @@ class Karyawan extends Model
             if ($karyawan->isDirty('foto') && $karyawan->getOriginal('foto')) {
                 Storage::disk('public')->delete($karyawan->getOriginal('foto'));
             }
+            // Hapus file slip gaji jika diubah
+            if ($karyawan->isDirty('file_slip_gaji') && $karyawan->getOriginal('file_slip_gaji')) {
+                Storage::disk('public')->delete($karyawan->getOriginal('file_slip_gaji'));
+            }
         });
 
         // Hapus foto saat data karyawan dihapus
         static::deleting(function ($karyawan) {
             if ($karyawan->foto) {
                 Storage::disk('public')->delete($karyawan->foto);
+            }
+            if ($karyawan->file_slip_gaji) {
+                Storage::disk('public')->delete($karyawan->file_slip_gaji);
             }
         });
     }

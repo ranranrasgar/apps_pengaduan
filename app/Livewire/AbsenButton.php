@@ -36,6 +36,17 @@ class AbsenButton extends Component
         }
     }
 
+    public $selectedStatus = null; // status sementara yang dipilih dari tombol
+
+    public function konfirmasiAbsen()
+    {
+        if ($this->selectedStatus) {
+            $this->absen($this->selectedStatus);
+            $this->selectedStatus = null; // reset setelah absen
+        }
+    }
+
+
     public function absen($status)
     {
         $karyawan = Auth::user()->karyawan;

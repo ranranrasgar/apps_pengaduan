@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Himbauan;
 use App\Models\Pengaduan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
@@ -34,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
             $foto = $defaultFoto;
             $userId = null;
             $pengaduanNotif = collect(); // default empty collection
+            $dataHimbauan = null;
 
             if ($user) {
                 $karyawan = $user->karyawan;
@@ -52,19 +54,32 @@ class AppServiceProvider extends ServiceProvider
                     $pengaduanNotif = Pengaduan::with('relasifoto')
                         ->where('id_karyawan', $karyawan->id) // <--- hanya milik user ini
                         ->whereIn('status', ['Baru', 'Proses'])
+                        ->where('is_active', 1)
                         ->latest()
                         ->take(5)
                         ->get();
                 }
             }
-
+            // Ambil 1 himbauan aktif (misalnya status = aktif)
+            // $dataHimbauan = Himbauan::where('is_active', 1)
+            //     ->latest()
+            //     ->first();
+            if ($user && $user->id) {
+                $dataHimbauan = Himbauan::where('is_active', 1)
+                    ->whereHas('under.karyawan', function ($query) use ($user) {
+                        $query->where('id_user', $user->id);
+                    })
+                    ->latest()
+                    ->first();
+            }
             // Share semua data ke view
             $view->with(compact(
                 'nama',
                 'email',
                 'foto',
                 'userId',
-                'pengaduanNotif'
+                'pengaduanNotif',
+                'dataHimbauan',
             ));
         });
     }

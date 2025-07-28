@@ -8,8 +8,10 @@ use App\Models\Kantor;
 use Filament\Forms\Form;
 use App\Models\Pengaduan;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 use Filament\Facades\Filament;
 use Filament\Actions\EditAction;
+use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables\Filters\Filter;
 use Illuminate\Support\Facades\Hash;
@@ -17,13 +19,16 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\Group;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Enums\ActionsPosition;
+use Filament\Infolists\Components\ViewEntry;
 use Filament\Forms\Components\DateTimePicker;
 use Illuminate\Validation\ValidationException;
 use App\Filament\Resources\PengaduanResource\Pages;
@@ -122,53 +127,87 @@ class PengaduanResource extends Resource
             ->recordUrl(null)
 
             ->columns([
-                //Slide untuk status
-                // Tables\Columns\BadgeColumn::make('status')
-                //     ->label('Status')
-                //     ->colors([
-                //         'primary',
-                //         'warning' => 'baru',
-                //         'danger' => 'proses',
-                //         'success' => 'selesai',
-                //     ])->extraAttributes(fn($record) => [
-                //         'class' => 'cursor-pointer underline text-blue-500',
-                //         'wire:click' => "\$dispatch('open-status-modal', { id: {$record->id}, status: '{$record->status}' })",
-                //     ]),
-                // Tables\Columns\TextColumn::make('status')
-                //     ->label('Status')
-                //     ->formatStateUsing(function ($state) {
-                //         return ucfirst($state);
-                //     })
-                //     ->extraAttributes(fn($record) => [
-                //         'class' => 'text-blue-600 underline cursor-pointer',
-                //         'wire:click' => "call('changeStatus', {$record->id})",
-                //     ]),
-                // Foto kegiatan
+                TextColumn::make('id')
+                    ->label('No')
+                    ->width(10)
+                    ->rowIndex(), // Nomor urut otomatis
                 ImageColumn::make('relasifoto.foto')
-                    ->label('Foto Kegiatan')
-                    // ->disk('public')
-                    // ->directory('pengaduan_fotos')
-                    ->defaultImageUrl(asset('storage/pengaduan_fotos/no_image.jpg'))
+                    ->label('Foto')
+                    ->height(50)
+                    ->width(50)
                     ->rounded(),
-                TextColumn::make('tgl_pengaduan'),
-                TextColumn::make('no_pengaduan')
+                // TextColumn::make('tgl_pengaduan')
+                //     ->label('Tanggal')
+                //     ->html() // Aktifkan HTML
+                //     ->description(fn($record) => '<span class="text-xs text-gray-500">No: ' . e($record->no_pengaduan) . '</span>'),
+                // ->wrap(),
+                TextColumn::make('tgl_pengaduan')
+                    ->label('Tanggal')
+                    ->searchable()
+                    ->sortable()
+                    ->html() // Ini penting untuk render HTML
+                    ->formatStateUsing(fn($record) => "
+        <div>
+            <div>{$record->tgl_pengaduan}</div>
+            <div style='font-size: 11px; color: #666;'>No: {$record->no_pengaduan}</div>
+        </div>
+    "),
+                // TextColumn::make('karyawan.kantor.nama')
+                //     ->searchable()
+                //     ->label('Under'),
+                // TextColumn::make('judul'),
+                // TextColumn::make('deskripsi')
+                //     ->searchable()
+                //     ->limit(50),
+                TextColumn::make('jenis_pengaduan.nama')
+                    ->label(false)
+
+                    ->searchable()
+                    ->html()
+                    ->tooltip('Jenis Pengaduan')
+
+                    ->formatStateUsing(function ($state) {
+                        if ($state === 'Kondisi Tidak Aman') {
+                            return '<span style="color: red;">⚠️</span>';
+                        }
+
+                        if ($state === 'Tindakan Tidak Aman') {
+                            return '<span style="color: orange;">🚧</span>';
+                        }
+
+                        return e($state); // fallback jika ada nama jenis lain
+                    }),
+                TextColumn::make('deskripsi')
+                    ->label('Deskripsi')
+                    ->searchable()
+                    ->sortable()
+                    ->html()
+                    ->formatStateUsing(fn($record) => "
+        <div>
+            <div>" . e($record->judul) . "</div>
+            <div style='font-size: 11px; color: #666;'>" . e(Str::limit($record->deskripsi, 50)) . "</div>
+        </div>
+    "),
+                TextColumn::make('karyawan')
+                    ->label('Pelapor')
+                    ->searchable()
+                    ->sortable()
+                    ->html()
+                    ->formatStateUsing(fn($record) => "
+        <div>
+            <div>" . e($record->karyawan->nama) . "</div>
+            <div style='font-size: 11px; color: #666;'>" . e(Str::limit($record->karyawan->kantor->nama, 50)) . "</div>
+        </div>
+    "),
+
+                TextColumn::make('lokasi')
                     ->searchable(),
+
                 TextColumn::make('karyawan.nrp')
                     ->label('NRP')
                     ->searchable(),
-                TextColumn::make('karyawan.nama')
-                    ->searchable(),
-                TextColumn::make('karyawan.kantor.nama')
-                    ->searchable()
-                    ->label('Under'),
-                // TextColumn::make('judul'),
-                TextColumn::make('deskripsi')
-                    ->searchable(),
-                TextColumn::make('lokasi')
-                    ->searchable(),
-                TextColumn::make('jenis_pengaduan.nama')
-                    ->searchable()
-                    ->label('Jenis Pengaduan'),
+
+
                 // TextColumn::make('latitude')
                 //     ->label('Maps') // kosongkan label
                 //     ->url(fn($record) => "https://www.google.com/maps?q={$record->latitude},{$record->longitude}")
@@ -295,6 +334,8 @@ class PengaduanResource extends Resource
                     // ])
                     ->action(function ($record) {
                         // Logika rotasi status
+
+                        $record->is_active = 1;
                         $record->status = match ($record->status) {
                             'Baru' => 'Proses',
                             'Proses' => 'Selesai',

@@ -57,13 +57,24 @@ class AbsensiController extends Controller
     public function exportRekap(Karyawan $karyawan, Request $request)
     {
         // Ambil data absensi
+        // $startDate = $request->query('start_date');
+        // $endDate = $request->query('end_date');
+
         $absensi = $karyawan->absensi;
+        // $absensi = $karyawan->absensi()
+        //     ->whereBetween('tgl_masuk', [$startDate, $endDate])
+        //     ->orderBy('tgl_masuk', 'asc')
+        //     ->get();
+
 
         // Hitung kehadiran
         $hadir = $absensi->where('status', 'h')->count();
         $izin = $absensi->where('status', 'i')->count();
         $alfa = $absensi->where('status', 'a')->count();
         $sakit = $absensi->where('status', 's')->count();
+        $cuti = $absensi->where('status', 'c')->count();
+        $induksi = $absensi->where('status', 'k')->count();
+        $off = $absensi->where('status', 'o')->count();
 
         $data = [
             'karyawan' => $karyawan,
@@ -71,6 +82,9 @@ class AbsensiController extends Controller
             'izin' => $izin,
             'alfa' => $alfa,
             'sakit' => $sakit,
+            'cuti' => $cuti,
+            'induksi' => $induksi,
+            'off' => $off,
         ];
 
         $pdf = Pdf::loadView('pages.absensi.print.rekap', $data);
