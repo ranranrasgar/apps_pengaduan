@@ -164,7 +164,7 @@ class PengaduanResource extends Resource
 
                     ->searchable()
                     ->html()
-                    ->tooltip('Jenis Pengaduan')
+                    ->tooltip(fn($state) => $state) // Menampilkan nama asli di tooltip
 
                     ->formatStateUsing(function ($state) {
                         if ($state === 'Kondisi Tidak Aman') {
