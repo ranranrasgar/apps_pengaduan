@@ -51,11 +51,10 @@ class GrafikAbsensiHarian extends ChartWidget
     // Ambil data
     protected function getData(): array
     {
-        $filter = $this->filter; // pastikan Anda buat property $filter dari getFormState()
+        $filter = $this->filter;
 
         $query = Absensi::query();
 
-        // Filter sesuai pilihan user
         if ($filter === 'harian') {
             $start = now()->startOfDay();
             $end = now()->endOfDay();
@@ -69,7 +68,7 @@ class GrafikAbsensiHarian extends ChartWidget
             $start = now()->startOfYear();
             $end = now()->endOfYear();
         } else {
-            $start = now()->subYear(); // default ambil 1 tahun ke belakang
+            $start = now()->subYear();
             $end = now();
         }
 
@@ -79,16 +78,24 @@ class GrafikAbsensiHarian extends ChartWidget
             ->orderBy('tanggal')
             ->get();
 
-        $statuses = ['h' => 'Hadir', 's' => 'Sakit', 'i' => 'Izin', 'a' => 'Alfa'];
-        $colors = ['h' => '#16a34a', 's' => '#facc15', 'i' => '#3b82f6', 'a' => '#ef4444'];
-
-        // Ambil semua tanggal unik
+        $statuses = ['h' => 'Hadir', 's' => 'Sakit', 'i' => 'Izin', 'a' => 'Alfa', 'c' => 'Cuti', 'o' => 'Off', 'k' => 'Induksi'];
+        $colors = ['h' => '#16a34a', 's' => '#facc15', 'i' => '#3b82f6', 'a' => '#ef4444', 'c' => '#facc15', 'o' => '#a3a3a3', 'k' => '#8b5cf6'];
         $allDates = $data->pluck('tanggal')->unique()->sort()->values()->all();
+
+        // Hitung total per status
+        $totalPerStatus = $data->groupBy('status')->map(function ($rows) {
+            return $rows->sum('jumlah');
+        });
 
         $datasets = [];
         foreach ($statuses as $key => $label) {
+            $jumlahOrang = $totalPerStatus[$key] ?? 0;
+            if ($jumlahOrang === 0) {
+                continue; // Tidak tampilkan jika tidak ada data
+            }
+
             $datasets[] = [
-                'label' => $label,
+                'label' => $label . ' (' . $jumlahOrang . ')',
                 'backgroundColor' => $colors[$key],
                 'data' => collect($allDates)->map(function ($tanggal) use ($data, $key) {
                     return $data
@@ -103,4 +110,56 @@ class GrafikAbsensiHarian extends ChartWidget
             'datasets' => $datasets,
         ];
     }
+
+    // protected function getData(): array
+    // {
+    //     $filter = $this->filter;
+
+    //     $query = Absensi::query();
+
+    //     if ($filter === 'harian') {
+    //         $start = now()->startOfDay();
+    //         $end = now()->endOfDay();
+    //     } elseif ($filter === 'mingguan') {
+    //         $start = now()->startOfWeek();
+    //         $end = now()->endOfWeek();
+    //     } elseif ($filter === 'bulanan') {
+    //         $start = now()->startOfMonth();
+    //         $end = now()->endOfMonth();
+    //     } elseif ($filter === 'tahunan') {
+    //         $start = now()->startOfYear();
+    //         $end = now()->endOfYear();
+    //     } else {
+    //         $start = now()->subYear();
+    //         $end = now();
+    //     }
+
+    //     $data = $query->whereBetween('tgl_masuk', [$start, $end])
+    //         ->selectRaw('DATE(tgl_masuk) as tanggal, status, COUNT(*) as jumlah')
+    //         ->groupBy('tanggal', 'status')
+    //         ->orderBy('tanggal')
+    //         ->get();
+
+    //     $statuses = ['h' => 'Hadir', 's' => 'Sakit', 'i' => 'Izin', 'a' => 'Alfa', 'c' => 'Cuti', 'o' => 'Off', 'k' => 'Induksi'];
+    //     $colors = ['h' => '#16a34a', 's' => '#facc15', 'i' => '#3b82f6', 'a' => '#ef4444', 'c' => '#facc15', 'o' => '#a3a3a3', 'k' => '#8b5cf6'];
+    //     $allDates = $data->pluck('tanggal')->unique()->sort()->values()->all();
+
+    //     $datasets = [];
+    //     foreach ($statuses as $key => $label) {
+    //         $datasets[] = [
+    //             'label' => $label,
+    //             'backgroundColor' => $colors[$key],
+    //             'data' => collect($allDates)->map(function ($tanggal) use ($data, $key) {
+    //                 return $data
+    //                     ->firstWhere(fn($row) => $row->tanggal === $tanggal && $row->status === $key)
+    //                     ->jumlah ?? 0;
+    //             })->toArray(),
+    //         ];
+    //     }
+
+    //     return [
+    //         'labels' => $allDates,
+    //         'datasets' => $datasets,
+    //     ];
+    // }
 }

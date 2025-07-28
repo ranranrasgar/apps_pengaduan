@@ -28,7 +28,6 @@ class GrafikPengaduanPerKantor extends ChartWidget
     // 👉 Ubah lebar widget (misalnya full width)
     protected static ?string $maxWidth = 'full';
 
-
     protected function getData(): array
     {
         $kantors = Kantor::all();
@@ -71,6 +70,48 @@ class GrafikPengaduanPerKantor extends ChartWidget
             'labels' => $labels,
         ];
     }
+    // protected function getData(): array
+    // {
+    //     $kantors = Kantor::all();
+
+    //     $labels = $kantors->pluck('nama')->toArray();
+
+    //     $data = $kantors->map(function ($kantor) {
+    //         $query = Pengaduan::whereHas('karyawan', function ($q) use ($kantor) {
+    //             $q->where('id_kantor', $kantor->id);
+    //         });
+
+    //         // Terapkan filter waktu
+    //         switch ($this->filter) {
+    //             case 'hari':
+    //                 $query->whereDate('created_at', Carbon::today());
+    //                 break;
+    //             case 'bulan':
+    //                 $query->whereMonth('created_at', Carbon::now()->month)
+    //                     ->whereYear('created_at', Carbon::now()->year);
+    //                 break;
+    //             case 'tahun':
+    //                 $query->whereYear('created_at', Carbon::now()->year);
+    //                 break;
+    //             default:
+    //                 // tidak ada filter waktu
+    //                 break;
+    //         }
+
+    //         return $query->count();
+    //     });
+
+    //     return [
+    //         'datasets' => [
+    //             [
+    //                 'label' => 'Jumlah Pengaduan',
+    //                 'data' => $data->toArray(),
+    //                 'backgroundColor' => $this->generateColors(count($labels)),
+    //             ],
+    //         ],
+    //         'labels' => $labels,
+    //     ];
+    // }
 
     protected function getType(): string
     {

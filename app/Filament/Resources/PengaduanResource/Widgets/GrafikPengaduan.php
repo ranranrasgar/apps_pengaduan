@@ -30,6 +30,7 @@ class GrafikPengaduan extends ChartWidget
 
         // Ambil waktu berdasarkan filter
         $query = Pengaduan::query();
+
         if ($this->filter === 'today') {
             $query->whereDate('created_at', today());
         } elseif ($this->filter === 'this_month') {
@@ -37,27 +38,59 @@ class GrafikPengaduan extends ChartWidget
                 ->whereYear('created_at', today()->year);
         }
 
-        // Hitung jumlah per jenis pengaduan
-        $data = $jenis->map(function ($nama, $id) use ($query) {
-            return (clone $query)->where('id_jns_pengaduan', $id)->count();
-        });
+        $datasets = [];
 
-        // Generate warna acak per bar
-        $colors = collect($jenis)->map(function () {
-            return sprintf('#%06X', mt_rand(0, 0xFFFFFF));
-        })->values()->toArray();
+        foreach ($jenis as $id => $nama) {
+            $count = (clone $query)->where('id_jns_pengaduan', $id)->count();
+
+            $datasets[] = [
+                'label' => "{$nama} ({$count})",
+                'data' => [$count], // satu kolom untuk setiap jenis
+                'backgroundColor' => sprintf('#%06X', mt_rand(0, 0xFFFFFF)),
+            ];
+        }
 
         return [
-            'datasets' => [
-                [
-                    'label' => 'Jumlah Pengaduan',
-                    'data' => $data->values()->toArray(),
-                    'backgroundColor' => $colors,
-                ],
-            ],
-            'labels' => $jenis->values()->toArray(),
+            'datasets' => $datasets,
+            'labels' => ['Pengaduan'], // satu kolom utama
         ];
     }
+
+
+    // protected function getData(): array
+    // {
+    //     $jenis = PengaduanJenis::pluck('nama', 'id');
+
+    //     // Ambil waktu berdasarkan filter
+    //     $query = Pengaduan::query();
+    //     if ($this->filter === 'today') {
+    //         $query->whereDate('created_at', today());
+    //     } elseif ($this->filter === 'this_month') {
+    //         $query->whereMonth('created_at', today()->month)
+    //             ->whereYear('created_at', today()->year);
+    //     }
+
+    //     // Hitung jumlah per jenis pengaduan
+    //     $data = $jenis->map(function ($nama, $id) use ($query) {
+    //         return (clone $query)->where('id_jns_pengaduan', $id)->count();
+    //     });
+
+    //     // Generate warna acak per bar
+    //     $colors = collect($jenis)->map(function () {
+    //         return sprintf('#%06X', mt_rand(0, 0xFFFFFF));
+    //     })->values()->toArray();
+
+    //     return [
+    //         'datasets' => [
+    //             [
+    //                 'label' => 'Total: ' . $data->sum() . ' Pengaduan',
+    //                 'data' => $data->values()->toArray(),
+    //                 'backgroundColor' => $colors,
+    //             ],
+    //         ],
+    //         'labels' => $jenis->values()->toArray(),
+    //     ];
+    // }
 
     protected function getType(): string
     {

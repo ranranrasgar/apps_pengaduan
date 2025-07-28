@@ -59,19 +59,8 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        // \URL::forceScheme('https');
         return $panel
-            // ->userMenuItems([
-            //     'account' => UserMenuItem::make()
-            //         ->label('Profil Saya')
-            //         ->url(route('filament.profile.edit'))
-            //         ->icon('heroicon-o-user-circle'), // Ganti icon di sini
 
-            //     'logout' => UserMenuItem::make()
-            //         ->label('Keluar')
-            //         ->url(route('filament.auth.logout'))
-            //         ->icon('heroicon-o-arrow-left-on-rectangle'),
-            // ])
             ->default()
             ->id('admin')
             ->path('admin')

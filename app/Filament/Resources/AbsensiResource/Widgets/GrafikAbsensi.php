@@ -22,15 +22,24 @@ class GrafikAbsensi extends ChartWidget
     {
         return $this->filter ?? 'month';
     }
-
     protected function getData(): array
     {
-        $statuses = ['h', 's', 'i', 'a'];
-        $labels = ['Hadir', 'Sakit', 'Izin', 'Alfa'];
+        $statuses = ['h', 's', 'i', 'a', 'c', 'o', 'k'];
+        $labels = ['Hadir', 'Sakit', 'Izin', 'Alfa', 'Cuti', 'Off', 'Induksi'];
+        $colors = [
+            '#16a34a', // Hadir
+            '#f87171', // Sakit
+            '#3b82f6', // Izin
+            '#ef4444', // Alfa
+            '#facc15', // Cuti
+            '#a3a3a3', // Off
+            '#8b5cf6', // Induksi
+        ];
 
         $filter = $this->getFilter();
+        $datasets = [];
 
-        $counts = collect($statuses)->map(function ($status) use ($filter) {
+        foreach ($statuses as $i => $status) {
             $query = Absensi::where('status', $status);
 
             if ($filter === 'today') {
@@ -40,27 +49,68 @@ class GrafikAbsensi extends ChartWidget
                     ->whereYear('tgl_masuk', Carbon::now()->year);
             }
 
-            return $query->count();
-        });
+            $count = $query->count();
 
-        // Gabungkan deskripsi "Hadir 2 Orang | Sakit 3 Orang | ..."
-        $deskripsi = collect($labels)->zip($counts)->map(function ($item) {
-            return "{$item[0]} {$item[1]} Orang";
-        })->implode(' | ');
+            $datasets[] = [
+                'label' => "{$labels[$i]} ({$count})",
+                'data' => [$count], // hanya satu kolom per status
+                'backgroundColor' => $colors[$i],
+            ];
+        }
 
         return [
-            'datasets' => [
-                [
-                    'label' => 'Jumlah',
-                    'data' => $counts->toArray(),
-                    'backgroundColor' => ['#16a34a', '#facc15', '#3b82f6', '#ef4444'],
-                ],
-            ],
-            'labels' => $labels,
-            'keterangan' => $deskripsi, // <- bisa dipakai di view
+            'datasets' => $datasets,
+            'labels' => ['Absensi'], // karena data per status akan jadi satu kolom, beri label umum
         ];
     }
 
+    // protected function getData(): array
+    // {
+    //     $statuses = ['h', 's', 'i', 'a', 'c', 'o', 'k'];
+    //     $labels = ['Hadir', 'Sakit', 'Izin', 'Alfa', 'Cuti', 'Off', 'Induksi'];
+
+    //     $colors = [
+    //         '#16a34a', // Hadir - Hijau
+    //         '#f87171', // Sakit - Merah muda
+    //         '#3b82f6', // Izin - Biru
+    //         '#ef4444', // Alfa - Merah
+    //         '#facc15', // Cuti - Kuning
+    //         '#a3a3a3', // Off - Abu-abu
+    //         '#8b5cf6', // Induksi - Ungu
+    //     ];
+
+    //     $filter = $this->getFilter();
+
+    //     $counts = collect($statuses)->map(function ($status) use ($filter) {
+    //         $query = Absensi::where('status', $status);
+
+    //         if ($filter === 'today') {
+    //             $query->whereDate('tgl_masuk', Carbon::today());
+    //         } elseif ($filter === 'month') {
+    //             $query->whereMonth('tgl_masuk', Carbon::now()->month)
+    //                 ->whereYear('tgl_masuk', Carbon::now()->year);
+    //         }
+
+    //         return $query->count();
+    //     });
+
+    //     $deskripsi = collect($labels)->zip($counts)->map(function ($item) {
+    //         return "{$item[0]} {$item[1]} Orang";
+    //     })->implode(' | ');
+
+    //     return [
+    //         'datasets' => [
+    //             [
+    //                 'label' => 'Jumlah',
+    //                 'data' => $counts->toArray(),
+    //                 'backgroundColor' => $colors,
+    //             ],
+    //         ],
+    //         'labels' => $labels,
+    //         'keterangan' => $deskripsi,
+
+    //     ];
+    // }
 
     protected function getType(): string
     {
