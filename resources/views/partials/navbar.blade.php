@@ -20,7 +20,6 @@
     <div class="navbar-nav me-lg-2">
         <div class="nav-item text-nowrap d-flex align-items-center">
 
-
             {{-- Notifikasi --}}
             <div class="dropdown ps-3">
                 <a class="nav-link dropdown-toggle text-center" href="#" role="button" data-bs-toggle="dropdown"

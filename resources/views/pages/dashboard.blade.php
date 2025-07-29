@@ -13,9 +13,9 @@
 
         </div>
 
-        <h5 class="mb-1">{{ $nama }}</h5>
+        <h5 class="mb-1">{{ $karyawan->nama }}</h5>
         <p class="text-muted mb-1">NRP: {{ $karyawan->nrp }}</p>
-        <p class="text-muted mb-1">{{ $email }}</p>
+        <p class="text-muted mb-1">{{ $karyawan->email }}</p>
         <p class="text-muted mb-1"><strong>Under {{ Str::upper($karyawan->kantor->nama) }} </strong> </p>
         {{-- // str to apper case --}}
         {{-- <p class="text-muted mb-1">{{ ucwords($karyawan->kantor->kota) }}</p> --}}

@@ -2,35 +2,28 @@
 
 namespace App\Filament\Resources;
 
-use Filament\Forms;
 use Filament\Tables;
-use App\Models\Kantor;
+use Filament\Forms\Get;
 use Filament\Forms\Form;
 use App\Models\Pengaduan;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
+use App\Models\PengaduanJenis;
 use Filament\Facades\Filament;
-use Filament\Actions\EditAction;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables\Filters\Filter;
-use Illuminate\Support\Facades\Hash;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Forms\Components\TextInput;
-use Filament\Infolists\Components\Group;
 use Filament\Notifications\Notification;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Enums\ActionsPosition;
-use Filament\Infolists\Components\ViewEntry;
 use Filament\Forms\Components\DateTimePicker;
-use Illuminate\Validation\ValidationException;
 use App\Filament\Resources\PengaduanResource\Pages;
 
 class PengaduanResource extends Resource
@@ -44,10 +37,10 @@ class PengaduanResource extends Resource
     protected static ?string $pluralModelLabel = 'Data Pelaporan';
 
     // protected static ?int $navigationShort = 21;
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_pengaduan');
-    }
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_pengaduan');
+    // }
     public static function form(Form $form): Form
     {
         return $form
@@ -55,7 +48,6 @@ class PengaduanResource extends Resource
                 DateTimePicker::make('tgl_pengaduan')
                     ->default(now())
                     ->required(),
-                // ->disabled(),
                 TextInput::make('no_pengaduan')
                     ->default(function () {
                         $tanggal = now()->format('dmY'); // Misalnya 09072025
@@ -66,22 +58,29 @@ class PengaduanResource extends Resource
                     ->disabled()
                     ->required(),
 
-                // TextInput::make('judul')
-                //     ->required(),
+                // // TextInput::make('judul')
+                // //     ->required(),
+
+
+                TextInput::make('judul')
+                    // bikin 1 column
+                    ->required(),
                 Select::make('id_jns_pengaduan')
                     ->relationship('jenis_pengaduan', 'nama')
                     ->required(),
+
+                Textarea::make('deskripsi')
+                    ->required(),
+                // ->columnSpanFull(),
+
                 TextInput::make('lokasi')
                     ->required(),
-                Textarea::make('deskripsi')
-                    // bikin 1 column
-                    ->columnSpanFull(),
                 Select::make('id_karyawan')
                     ->relationship('karyawan', 'nama')
                     ->label('Pelapor')
                     ->searchable()
                     ->required(),
-                //Status
+                // //Status
                 Select::make('status')
                     ->options([
                         'baru' => 'Baru',
@@ -92,31 +91,20 @@ class PengaduanResource extends Resource
                     ->required(),
 
 
-                // TextInput::make('latitude')->reactive()->required(),
-                // TextInput::make('longitude')->reactive()->required(),
-
-                // View::make('components.auto-location')
-                //     ->columnSpanFull(),
-
-                // View::make('components.map-picker')
-                //     ->label('Klik Didieu'),
-
                 Repeater::make('relasifoto')
                     ->label('Foto Terkait Laporan')
                     ->relationship('relasifoto')
-                    ->maxItems(3) // ✅ Maksimal 3 item di repeater
-                    ->addable(true)
+                    ->maxItems(3)
+                    ->defaultItems(0) // default kosong
                     ->schema([
                         TextInput::make('keterangan'),
                         FileUpload::make('foto')
                             ->image()
                             ->disk('public')
                             ->directory('pengaduan_fotos')
-                            ->acceptedFileTypes(['image/jpeg', 'image/jpg', 'image/png']) // ✅ Batasi ekstensi
+                            ->acceptedFileTypes(['image/jpeg', 'image/jpg', 'image/png'])
                             ->nullable(),
                     ])
-                    ->addable('Tambah Gambar'),
-
 
             ]);
     }
@@ -131,11 +119,10 @@ class PengaduanResource extends Resource
                     ->label('No')
                     ->width(10)
                     ->rowIndex(), // Nomor urut otomatis
-                ImageColumn::make('relasifoto.foto')
+                ViewColumn::make('relasifoto')
                     ->label('Foto')
-                    ->height(50)
-                    ->width(50)
-                    ->rounded(),
+                    ->view('components.pengaduan-thumbnail'),
+
                 // TextColumn::make('tgl_pengaduan')
                 //     ->label('Tanggal')
                 //     ->html() // Aktifkan HTML
@@ -147,18 +134,22 @@ class PengaduanResource extends Resource
                     ->sortable()
                     ->html() // Ini penting untuk render HTML
                     ->formatStateUsing(fn($record) => "
-        <div>
-            <div>{$record->tgl_pengaduan}</div>
-            <div style='font-size: 11px; color: #666;'>No: {$record->no_pengaduan}</div>
-        </div>
-    "),
-                // TextColumn::make('karyawan.kantor.nama')
-                //     ->searchable()
-                //     ->label('Under'),
-                // TextColumn::make('judul'),
+                    <div>
+                        <div>{$record->tgl_pengaduan}</div>
+                        <div style='font-size: 11px; color: #666;'>No: {$record->no_pengaduan}</div>
+                    </div>
+                "),
+                TextColumn::make('karyawan.kantor.nama')
+                    ->searchable()
+                    ->label('Under'),
+                // // TextColumn::make('judul'),
                 // TextColumn::make('deskripsi')
                 //     ->searchable()
                 //     ->limit(50),
+                // TextColumn::make('jenis_pengaduan.nama')
+                //     ->label('Jenis Pengaduan')
+                //     ->sortable()
+                //     ->searchable(),
                 TextColumn::make('jenis_pengaduan.nama')
                     ->label(false)
 
@@ -183,29 +174,30 @@ class PengaduanResource extends Resource
                     ->sortable()
                     ->html()
                     ->formatStateUsing(fn($record) => "
-        <div>
-            <div>" . e($record->judul) . "</div>
-            <div style='font-size: 11px; color: #666;'>" . e(Str::limit($record->deskripsi, 50)) . "</div>
-        </div>
-    "),
-                TextColumn::make('karyawan')
+                    <div>
+                        <div>" . e($record->judul) . "</div>
+                        <div style='font-size: 11px; color: #666;'>" . e(Str::limit($record->deskripsi, 50)) . "</div>
+                    </div>
+                "),
+                TextColumn::make('karyawan.nama')
                     ->label('Pelapor')
                     ->searchable()
                     ->sortable()
                     ->html()
                     ->formatStateUsing(fn($record) => "
-        <div>
-            <div>" . e($record->karyawan->nama) . "</div>
-            <div style='font-size: 11px; color: #666;'>" . e(Str::limit($record->karyawan->kantor->nama, 50)) . "</div>
-        </div>
-    "),
+                    <div>
+                        <div>" . e($record->karyawan->nama) . "</div>
+                        <div style='font-size: 11px; color: #666;'>" . e(Str::limit($record->karyawan->kantor->nama, 50)) . "</div>
+
+                    </div>
+                "),
 
                 TextColumn::make('lokasi')
                     ->searchable(),
 
-                TextColumn::make('karyawan.nrp')
-                    ->label('NRP')
-                    ->searchable(),
+                //             TextColumn::make('karyawan.nrp')
+                //                 ->label('NRP')
+                //                 ->searchable(),
 
 
                 // TextColumn::make('latitude')
@@ -216,50 +208,9 @@ class PengaduanResource extends Resource
                 //     ->tooltip('Lihat di Google Maps'),
             ])
             ->filters([
-                // Pencarian ebrdasarkan no pengaduan
-                Filter::make('no_pengaduan')
-                    ->label('No Pengaduan')
-                    ->form([
-                        TextInput::make('no_pengaduan')
-                            ->label('No Pengaduan'),
-                    ])
-                    ->query(function ($query, $data) {
-                        if ($data['no_pengaduan']) {
-                            $query->where('no_pengaduan', 'like', '%' . $data['no_pengaduan'] . '%');
-                        }
-                    }),
-                // Filter Periode Tanggal
-                Filter::make('periode')
-                    ->label('Periode Tanggal Laporan')
-                    ->form([
-                        DatePicker::make('start_date')
-                            ->label('Tanggal Awal'),
-                        DatePicker::make('end_date')
-                            ->label('Tanggal Akhir'),
-                    ])
-                    ->query(function ($query, array $data) {
-                        if ($data['start_date'] && $data['end_date']) {
-                            $query->whereBetween('tgl_pengaduan', [$data['start_date'], $data['end_date']]);
-                        }
-                    }),
-
-                // Filter Kota (dari kantor)
-                SelectFilter::make('kota')
-                    ->label('Kota')
-                    ->options(fn() => \App\Models\Kantor::pluck('kota', 'kota')->unique()->toArray())
-                    ->query(function ($query, $data) {
-                        if ($data['value']) {
-                            $query->whereHas(
-                                'karyawan.kantor',
-                                fn($q) =>
-                                $q->where('kota', $data['value'])
-                            );
-                        }
-                    }),
-
                 // Filter Kantor
                 Tables\Filters\SelectFilter::make('kantor')
-                    ->label('Kantor')
+                    ->label('Under')
                     ->options(fn() => \App\Models\Kantor::pluck('nama', 'nama')->toArray())
                     ->query(function ($query, $data) {
                         if ($data['value']) {
@@ -268,19 +219,6 @@ class PengaduanResource extends Resource
                                 fn($q) =>
                                 $q->where('nama', $data['value'])
                             );
-                        }
-                    }),
-                // slider status (baru, proses, selesai)
-                Tables\Filters\SelectFilter::make('status')
-                    ->label('Status')
-                    ->options([
-                        'baru' => 'Baru',
-                        'proses' => 'Proses',
-                        'selesai' => 'Selesai',
-                    ])
-                    ->query(function ($query, $data) {
-                        if ($data['value']) {
-                            $query->where('status', $data['value']);
                         }
                     }),
                 // Filter Nama Karyawan
@@ -308,6 +246,62 @@ class PengaduanResource extends Resource
                                 fn($q) =>
                                 $q->where('nama', $data['value'])
                             );
+                        }
+                    }),
+                // Filter Periode Tanggal
+                Filter::make('periode')
+                    ->label('Periode Tanggal Laporan')
+                    ->form([
+                        DatePicker::make('start_date')
+                            ->label('Tanggal Awal'),
+                        DatePicker::make('end_date')
+                            ->label('Tanggal Akhir'),
+                    ])
+                    ->query(function ($query, array $data) {
+                        if ($data['start_date'] && $data['end_date']) {
+                            $query->whereBetween('tgl_pengaduan', [$data['start_date'], $data['end_date']]);
+                        }
+                    }),
+
+                // Filter Kota (dari kantor)
+                // SelectFilter::make('kota')
+                //     ->label('Kota')
+                //     ->options(fn() => \App\Models\Kantor::pluck('kota', 'kota')->unique()->toArray())
+                //     ->query(function ($query, $data) {
+                //         if ($data['value']) {
+                //             $query->whereHas(
+                //                 'karyawan.kantor',
+                //                 fn($q) =>
+                //                 $q->where('kota', $data['value'])
+                //             );
+                //         }
+                //     }),
+
+
+                //slider status (baru, proses, selesai)
+                Tables\Filters\SelectFilter::make('status')
+                    ->label('Status')
+                    ->options([
+                        'baru' => 'Baru',
+                        'proses' => 'Proses',
+                        'selesai' => 'Selesai',
+                    ])
+                    ->query(function ($query, $data) {
+                        if ($data['value']) {
+                            $query->where('status', $data['value']);
+                        }
+                    }),
+
+                // Pencarian ebrdasarkan no pengaduan
+                Filter::make('no_pengaduan')
+                    ->label('No Pengaduan')
+                    ->form([
+                        TextInput::make('no_pengaduan')
+                            ->label('No Pengaduan'),
+                    ])
+                    ->query(function ($query, $data) {
+                        if ($data['no_pengaduan']) {
+                            $query->where('no_pengaduan', 'like', '%' . $data['no_pengaduan'] . '%');
                         }
                     }),
             ])
@@ -391,6 +385,38 @@ class PengaduanResource extends Resource
         ];
     }
 
+    // public static function mutateFormDataBeforeCreate(array $data): array
+    // {
+    //     if (isset($data['relasifoto'])) {
+    //         $data['relasifoto'] = collect($data['relasifoto'])
+    //             ->filter(fn($item) => !empty($item['foto']))
+    //             ->values()
+    //             ->toArray();
+
+    //         // Jika tidak ada foto tersisa, hapus relasifoto
+    //         if (count($data['relasifoto']) === 0) {
+    //             unset($data['relasifoto']);
+    //         }
+    //     }
+
+    //     return $data;
+    // }
+
+    // public static function mutateFormDataBeforeSave(array $data): array
+    // {
+    //     if (isset($data['relasifoto'])) {
+    //         $data['relasifoto'] = collect($data['relasifoto'])
+    //             ->filter(fn($item) => !empty($item['foto']))
+    //             ->values()
+    //             ->toArray();
+
+    //         // Jika tidak ada foto tersisa, hapus relasifoto
+    //         if (count($data['relasifoto']) === 0) {
+    //             unset($data['relasifoto']);
+    //         }
+    //     }
+    //     return $data;
+    // }
 
     // public static function canViewAny(): bool
     // {

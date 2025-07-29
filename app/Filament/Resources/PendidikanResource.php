@@ -28,10 +28,10 @@ class PendidikanResource extends Resource
     protected static ?string $slug = 'data-pendidikan';
     protected static ?string $pluralModelLabel = 'Data Pendidikan';
 
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_pengaduan');
-    }
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_pengaduan');
+    // }
     public static function form(Form $form): Form
     {
         return $form

@@ -26,10 +26,10 @@ class HimbauanResource extends Resource
     protected static ?string $slug = 'data-himbauan';
     protected static ?string $pluralModelLabel = 'Data Himbauan';
 
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_himbauan');
-    }
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_himbauan');
+    // }
 
     public static function form(Form $form): Form
     {
@@ -68,11 +68,14 @@ class HimbauanResource extends Resource
                     ->label(false)
                     ->onColor('success')
                     ->offColor('danger'),
-                Tables\Columns\ImageColumn::make('file')
-                    // ->circular()
-                    ->label(false)
-                    // ->url(fn(Himbauan $record) => asset('storage/' . $record->file), true)
-                    ->defaultImageUrl(asset('storage/himbauan/no_image.png')),
+                Tables\Columns\ViewColumn::make('file')
+                    ->label('File')
+                    ->view('tables.columns.file-preview'),
+                // Tables\Columns\ImageColumn::make('file')
+                //     // ->circular()
+                //     ->label(false)
+                //     ->defaultImageUrl(asset('storage/himbauan/no_image.png')),
+
                 Tables\Columns\TextColumn::make('under.nama')
                     ->label('Under')
                     ->searchable()

@@ -29,10 +29,10 @@ class KantorResource extends Resource
 
     protected static ?string $slug = 'data-under';
     protected static ?string $pluralModelLabel = 'Data Under';
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_pengaduan');
-    }
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_pengaduan');
+    // }
 
     public static function form(Form $form): Form
     {

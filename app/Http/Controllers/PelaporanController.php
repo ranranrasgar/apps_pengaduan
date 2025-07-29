@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\PengaduanFoto;
 use App\Models\PengaduanJenis;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -81,26 +82,6 @@ class PelaporanController extends Controller
         $data = Pengaduan::with('jenis_pengaduan', 'relasifoto', 'karyawan')->findOrFail($id);
         return view('pages.pelaporan.show', compact('data'));
     }
-
-    // public function hapusFoto($id)
-    // {
-    //     $foto = PengaduanFoto::findOrFail($id);
-
-    //     // Ambil path lengkap ke file
-    //     $filePath = public_path($foto->foto); // karena isinya 'pengaduan_fotos/xxx.jpg'
-
-    //     // Hapus file dari folder publik (jika ada)
-    //     if (File::exists($filePath)) {
-    //         File::delete($filePath);
-    //     }
-
-    //     // Hapus data dari DB
-    //     $foto->delete();
-
-    //     return back()->with('success', 'Foto berhasil dihapus.');
-    // }
-
-
     public function index()
     {
         $karyawan = Auth::user()?->karyawan;
@@ -156,7 +137,6 @@ class PelaporanController extends Controller
 
         return view('pages.pelaporan.create', compact('jenis', 'no_pengaduan', 'tanggal'));
     }
-
     public function store(Request $request)
     {
         $karyawan = Auth::user()?->karyawan;
@@ -172,30 +152,8 @@ class PelaporanController extends Controller
             'deskripsi' => 'required',
             'lokasi' => 'required',
             'id_jns_pengaduan' => 'required|exists:pengaduan_jenis,id',
-            'id_karyawan' => 'required|exists:karyawan,id',
             'fotos.*' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-        ], [
-            'no_pengaduan.required' => 'Nomor pengaduan wajib diisi.',
-            'no_pengaduan.unique' => 'Nomor pengaduan sudah digunakan.',
-
-            'tgl_pengaduan.required' => 'Tanggal pengaduan wajib diisi.',
-            'tgl_pengaduan.date' => 'Format tanggal pengaduan tidak valid.',
-
-            'judul.required' => 'Judul pengaduan wajib diisi.',
-            'deskripsi.required' => 'Deskripsi pengaduan wajib diisi.',
-            'lokasi.required' => 'Lokasi kejadian wajib diisi.',
-
-            'id_jns_pengaduan.required' => 'Jenis pengaduan wajib dipilih.',
-            'id_jns_pengaduan.exists' => 'Jenis pengaduan tidak ditemukan.',
-
-            'id_karyawan.required' => 'Pelapor (karyawan) wajib dipilih.',
-            'id_karyawan.exists' => 'Data karyawan tidak ditemukan.',
-
-            'fotos.*.image' => 'Setiap file foto harus berupa gambar.',
-            'fotos.*.mimes' => 'Format foto harus jpeg, png, atau jpg.',
-            'fotos.*.max' => 'Ukuran foto maksimal 2MB per file.',
         ]);
-
 
         $pengaduan = Pengaduan::create([
             'id_karyawan' => $karyawan->id,
@@ -205,22 +163,166 @@ class PelaporanController extends Controller
             'deskripsi' => $request->deskripsi,
             'lokasi' => $request->lokasi,
             'id_jns_pengaduan' => $request->id_jns_pengaduan,
-            'status' => 'Baru', // 👈 Default diisi di sini
+            'status' => 'Baru',
         ]);
 
         if ($request->hasFile('fotos')) {
             foreach ($request->file('fotos') as $file) {
-                $filename = uniqid() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('storage/pengaduan_fotos'), $filename);
-
-                $pengaduan->relasifoto()->create([
-                    'foto' => 'pengaduan_fotos/' . $filename
-                ]);
+                $path = $file->store('pengaduan_fotos', 'public');
+                $pengaduan->relasifoto()->create(['foto' => $path]);
             }
         }
 
-        return redirect()->route('pelaporan.index')->with('success', 'Data pengaduan berhasil disimpan.');
+        return redirect()->route('pelaporan.index')
+            ->with('success', 'Data pengaduan berhasil disimpan.');
     }
+
+    // public function store(Request $request)
+    // {
+    //     $karyawan = Auth::user()?->karyawan;
+
+    //     if (!$karyawan) {
+    //         abort(403, 'Karyawan tidak ditemukan.');
+    //     }
+
+    //     $request->validate([
+    //         'no_pengaduan' => 'required|unique:pengaduan,no_pengaduan',
+    //         'tgl_pengaduan' => 'required|date',
+    //         'judul' => 'required',
+    //         'deskripsi' => 'required',
+    //         'lokasi' => 'required',
+    //         'id_jns_pengaduan' => 'required|exists:pengaduan_jenis,id',
+    //         'id_karyawan' => 'required|exists:karyawan,id',
+    //         'fotos.*' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+    //     ], [
+    //         'no_pengaduan.required' => 'Nomor pengaduan wajib diisi.',
+    //         'no_pengaduan.unique' => 'Nomor pengaduan sudah digunakan.',
+
+    //         'tgl_pengaduan.required' => 'Tanggal pengaduan wajib diisi.',
+    //         'tgl_pengaduan.date' => 'Format tanggal pengaduan tidak valid.',
+
+    //         'judul.required' => 'Judul pengaduan wajib diisi.',
+    //         'deskripsi.required' => 'Deskripsi pengaduan wajib diisi.',
+    //         'lokasi.required' => 'Lokasi kejadian wajib diisi.',
+
+    //         'id_jns_pengaduan.required' => 'Jenis pengaduan wajib dipilih.',
+    //         'id_jns_pengaduan.exists' => 'Jenis pengaduan tidak ditemukan.',
+
+    //         'id_karyawan.required' => 'Pelapor (karyawan) wajib dipilih.',
+    //         'id_karyawan.exists' => 'Data karyawan tidak ditemukan.',
+
+    //         'fotos.*.image' => 'Setiap file foto harus berupa gambar.',
+    //         'fotos.*.mimes' => 'Format foto harus jpeg, png, atau jpg.',
+    //         'fotos.*.max' => 'Ukuran foto maksimal 2MB per file.',
+    //     ]);
+
+
+    //     $pengaduan = Pengaduan::create([
+    //         'id_karyawan' => $karyawan->id,
+    //         'no_pengaduan' => $request->no_pengaduan,
+    //         'tgl_pengaduan' => $request->tgl_pengaduan,
+    //         'judul' => $request->judul,
+    //         'deskripsi' => $request->deskripsi,
+    //         'lokasi' => $request->lokasi,
+    //         'id_jns_pengaduan' => $request->id_jns_pengaduan,
+    //         'status' => 'Baru', // 👈 Default diisi di sini
+    //     ]);
+
+    //     if ($request->hasFile('fotos')) {
+    //         foreach ($request->file('fotos') as $file) {
+    //             $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+    //             $file->move(public_path('storage/pengaduan_fotos'), $filename);
+
+    //             $pengaduan->relasifoto()->create([
+    //                 'foto' => 'pengaduan_fotos/' . $filename
+    //             ]);
+    //         }
+    //     }
+
+    //     return redirect()->route('pelaporan.index')->with('success', 'Data pengaduan berhasil disimpan.');
+    // }
+    // public function store(Request $request)
+    // {
+    //     $karyawan = Auth::user()?->karyawan;
+
+    //     if (!$karyawan) {
+    //         abort(403, 'Karyawan tidak ditemukan.');
+    //     }
+
+    //     $request->validate([
+    //         'no_pengaduan' => 'required|unique:pengaduan,no_pengaduan',
+    //         'tgl_pengaduan' => 'required|date',
+    //         'judul' => 'required',
+    //         'deskripsi' => 'required',
+    //         'lokasi' => 'required',
+    //         'id_jns_pengaduan' => 'required|exists:pengaduan_jenis,id',
+    //         'id_karyawan' => 'required|exists:karyawan,id',
+    //         'fotos.*' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+    //     ], [
+    //         'no_pengaduan.required' => 'Nomor pengaduan wajib diisi.',
+    //         'no_pengaduan.unique' => 'Nomor pengaduan sudah digunakan.',
+
+    //         'tgl_pengaduan.required' => 'Tanggal pengaduan wajib diisi.',
+    //         'tgl_pengaduan.date' => 'Format tanggal pengaduan tidak valid.',
+
+    //         'judul.required' => 'Judul pengaduan wajib diisi.',
+    //         'deskripsi.required' => 'Deskripsi pengaduan wajib diisi.',
+    //         'lokasi.required' => 'Lokasi kejadian wajib diisi.',
+
+    //         'id_jns_pengaduan.required' => 'Jenis pengaduan wajib dipilih.',
+    //         'id_jns_pengaduan.exists' => 'Jenis pengaduan tidak ditemukan.',
+
+    //         'id_karyawan.required' => 'Pelapor (karyawan) wajib dipilih.',
+    //         'id_karyawan.exists' => 'Data karyawan tidak ditemukan.',
+
+    //         'fotos.*.image' => 'Setiap file foto harus berupa gambar.',
+    //         'fotos.*.mimes' => 'Format foto harus jpeg, png, atau jpg.',
+    //         'fotos.*.max' => 'Ukuran foto maksimal 2MB per file.',
+    //     ]);
+
+
+    //     // DB::beginTransaction();
+
+    //     // try {
+    //     //     $tanggal = now()->format('dmY');
+    //     //     $no_pengaduan = null;
+
+    //     //     do {
+    //     //         $count = Pengaduan::whereDate('created_at', today())->lockForUpdate()->count() + 1;
+    //     //         $nomorUrut = str_pad($count, 4, '0', STR_PAD_LEFT);
+    //     //         $no_pengaduan = 'P-' . $tanggal . '-' . $nomorUrut;
+    //     //     } while (Pengaduan::where('no_pengaduan', $no_pengaduan)->exists());
+
+    //     //     $pengaduan = Pengaduan::create([
+    //     //         'id_karyawan' => $karyawan->id,
+    //     //         'no_pengaduan' => $no_pengaduan,
+    //     //         'tgl_pengaduan' => $request->tgl_pengaduan,
+    //     //         'judul' => $request->judul,
+    //     //         'deskripsi' => $request->deskripsi,
+    //     //         'lokasi' => $request->lokasi,
+    //     //         'id_jns_pengaduan' => $request->id_jns_pengaduan,
+    //     //         'status' => 'Baru',
+    //     //     ]);
+
+    //     //     if ($request->hasFile('fotos')) {
+    //     //         foreach ($request->file('fotos') as $file) {
+    //     //             $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+    //     //             $file->move(public_path('storage/pengaduan_fotos'), $filename);
+
+    //     //             $pengaduan->relasifoto()->create([
+    //     //                 'foto' => 'pengaduan_fotos/' . $filename
+    //     //             ]);
+    //     //         }
+    //     //     }
+
+    //     //     DB::commit();
+
+    //     //     return redirect()->route('pelaporan.index')->with('success', 'Data pengaduan berhasil disimpan.');
+    //     // } catch (\Exception $e) {
+    //     //     DB::rollBack();
+    //     //     return back()->with('error', 'Gagal menyimpan data: ' . $e->getMessage());
+    //     // }
+    // }
 
     public function edit($id)
     {
