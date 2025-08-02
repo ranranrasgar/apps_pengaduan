@@ -71,7 +71,7 @@
             <tr>
                 <th>No</th>
                 <th>Tanggal Masuk</th>
-                <th>Tanggal Keluar</th>
+                {{-- <th>Tanggal Keluar</th> --}}
                 <th>Status</th>
             </tr>
         </thead>
@@ -80,13 +80,13 @@
                 <tr>
                     <td>{{ $index + 1 }}</td>
                     <td>{{ \Carbon\Carbon::parse($absen->tgl_masuk)->format('d/m/Y H:i') }}</td>
-                    <td>
+                    {{-- <td>
                         @if ($absen->tgl_keluar)
                             {{ \Carbon\Carbon::parse($absen->tgl_keluar)->format('d/m/Y H:i') }}
                         @else
                             -
                         @endif
-                    </td>
+                    </td> --}}
                     <td>
                         @php
                             $statusMap = [

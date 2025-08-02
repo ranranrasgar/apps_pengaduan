@@ -45,7 +45,6 @@ class AppServiceProvider extends ServiceProvider
 
             if ($user) {
                 $karyawan = $user->karyawan;
-
                 $nama = $user->name ?? 'Guest';
                 $email = $user->email ?? 'guest@example.com';
                 //  $nama = $karyawan->nama ?? $user->name ?? 'Guest';
@@ -70,6 +69,10 @@ class AppServiceProvider extends ServiceProvider
             // $dataHimbauan = Himbauan::where('is_active', 1)
             //     ->latest()
             //     ->first();
+            // ambil data himbauan berdasarkan user yang login
+            // jika user tidak ada, maka data himbauan tidak akan diambil
+            // jika user ada, maka akan diambil himbauan yang sesuai dengan karyawan
+            // dan berdasarkan under.karyawan
             if ($user && $user->id) {
                 $dataHimbauan = Himbauan::where('is_active', 1)
                     ->whereHas('under.karyawan', function ($query) use ($user) {

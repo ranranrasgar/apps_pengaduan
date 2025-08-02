@@ -7,7 +7,9 @@ use App\Models\Absensi;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Facades\Filament;
+use Illuminate\Support\Carbon;
 use Filament\Resources\Resource;
+use Illuminate\Support\Facades\DB;
 use Filament\Tables\Filters\Filter;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
@@ -90,15 +92,21 @@ class AbsensiResource extends Resource
                     ->label('Nama')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('tgl_masuk')
+                    ->sortable(),
                 // kantor
                 TextColumn::make('karyawan.kantor.nama')
                     ->label('Under')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('tgl_masuk')
+
+                // lokasi kerja
+                TextColumn::make('karyawan.lokasi_kerja')
+                    ->label('Lokasi Kerja')
+                    ->searchable()
                     ->sortable(),
-                TextColumn::make('tgl_keluar')
-                    ->sortable(),
+                // TextColumn::make('tgl_keluar')
+                //     ->sortable(),
                 // Ganti ini:
                 TextColumn::make('status')
                     ->label('Status')
@@ -141,52 +149,7 @@ class AbsensiResource extends Resource
                             });
                         }
                     }),
-                // Filter Nama Karyawan
-                Tables\Filters\SelectFilter::make('karyawan')
-                    ->label('Nama Karyawan')
-                    ->options(fn() => \App\Models\Karyawan::pluck('nama', 'nama')->toArray())
-                    ->searchable()
-                    ->query(function ($query, $data) {
-                        if ($data['value']) {
-                            $query->whereHas('karyawan', function ($q) use ($data) {
-                                $q->where('nama', $data['value']);
-                            });
-                        }
-                    }),
-
-                // 🔍 Filter Berdasarkan Periode Tanggal Masuk
-                // Filter::make('periode')
-                //     ->label('Periode Tanggal Masuk')
-                //     ->form([
-                //         DatePicker::make('start_date')
-                //             ->label('Tanggal Awal')
-                //             ->placeholder('Pilih Tanggal Awal'),
-                //         DatePicker::make('end_date')
-                //             ->label('Tanggal Akhir')
-                //             ->placeholder('Pilih Tanggal Akhir'),
-                //     ])
-                //     ->query(function ($query, $data) {
-                //         if ($data['start_date'] && $data['end_date']) {
-                //             $query->whereDate('tgl_masuk', '>=', $data['start_date'])
-                //                 ->whereDate('tgl_masuk', '<=', $data['end_date']);
-                //         }
-                //     }),
-
-                // 🔍 Filter Berdasarkan Periode Tanggal Laporan
-                Filter::make('periode')
-                    ->label('Periode Tanggal Absensi')
-                    ->form([
-                        DatePicker::make('start_date')
-                            ->label('Tanggal Awal'),
-                        DatePicker::make('end_date')
-                            ->label('Tanggal Akhir'),
-                    ])
-                    ->query(function ($query, array $data) {
-                        if ($data['start_date'] && $data['end_date']) {
-                            $query->whereBetween('tgl_masuk', [$data['start_date'], $data['end_date']]);
-                        }
-                    }),
-
+                // Status Kehadiran
                 SelectFilter::make('status')
                     ->label('Filter Status')
                     ->options([
@@ -198,6 +161,36 @@ class AbsensiResource extends Resource
                         'o' => 'Off',
                         'k' => 'Induksi',
                     ]),
+                // Filter Nama Karyawan
+                // Tables\Filters\SelectFilter::make('karyawan')
+                //     ->label('Nama Karyawan')
+                //     ->options(fn() => \App\Models\Karyawan::pluck('nama', 'nama')->toArray())
+                //     ->searchable()
+                //     ->query(function ($query, $data) {
+                //         if ($data['value']) {
+                //             $query->whereHas('karyawan', function ($q) use ($data) {
+                //                 $q->where('nama', $data['value']);
+                //             });
+                //         }
+                //     }),
+
+                // 🔍 Filter Berdasarkan Periode Tanggal Laporan
+                Filter::make('periode')
+                    ->label('Periode Tanggal Absensi')
+                    ->form([
+                        DatePicker::make('start_date')
+                            ->label('Tanggal Awal')
+                            ->default(Carbon::today()),
+
+                        DatePicker::make('end_date')
+                            ->label('Tanggal Akhir')
+                            ->default(Carbon::today()),
+                    ])
+                    ->query(function ($query, array $data) {
+                        if ($data['start_date'] && $data['end_date']) {
+                            $query->whereBetween(DB::raw('DATE(tgl_masuk)'), [$data['start_date'], $data['end_date']]);
+                        }
+                    }),
 
 
             ])

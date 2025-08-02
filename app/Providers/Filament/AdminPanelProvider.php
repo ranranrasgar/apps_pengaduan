@@ -122,7 +122,7 @@ class AdminPanelProvider extends PanelProvider
 
                     NavigationGroup::make('Kepegawaian')
                         ->items([
-                            NavigationItem::make('Data Karyawan')
+                            NavigationItem::make('Karyawan')
                                 ->visible(fn() => Filament::auth()->user()?->can('view_karyawan'))
                                 ->url(fn() => KaryawanResource::getUrl())
                                 ->icon('heroicon-o-users'),

@@ -78,13 +78,6 @@ class KaryawanTidakHadirResource extends Resource
                 //     ->toggleable(),
             ])
             ->filters([
-                // under
-                // SelectFilter::make('kantor_id')
-                //     ->label('Under')
-                //     ->relationship('kantor', 'nama')
-                //     ->searchable()
-                //     ->placeholder('Semua Kantor'),
-                // under
                 Tables\Filters\SelectFilter::make('id_kantor')
                     ->label('Under')
                     ->options(function () {
@@ -100,7 +93,25 @@ class KaryawanTidakHadirResource extends Resource
                             });
                         }
                     }),
-
+                // periode pabe beenween
+                Filter::make('periode')
+                    ->label('Periode Tidak Absen')
+                    ->form([
+                        DatePicker::make('start_date')->label('Tanggal Awal'),
+                        DatePicker::make('end_date')->label('Tanggal Akhir'),
+                    ])
+                    ->query(function ($query, array $data) {
+                        if ($data['start_date'] && $data['end_date']) {
+                            $query->whereNotIn('id', function ($sub) use ($data) {
+                                $sub->select('id_karyawan')
+                                    ->from('absensi')
+                                    ->whereRaw('DATE(tgl_masuk) BETWEEN ? AND ?', [
+                                        $data['start_date'],
+                                        $data['end_date'],
+                                    ]);
+                            });
+                        }
+                    }),
                 // jabatan
                 Tables\Filters\SelectFilter::make('id_jabatan')
                     ->label('Jabatan')
@@ -133,25 +144,7 @@ class KaryawanTidakHadirResource extends Resource
                     }),
 
 
-                // periode pabe beenween
-                Filter::make('periode')
-                    ->label('Periode Tidak Absen')
-                    ->form([
-                        DatePicker::make('start_date')->label('Tanggal Awal'),
-                        DatePicker::make('end_date')->label('Tanggal Akhir'),
-                    ])
-                    ->query(function ($query, array $data) {
-                        if ($data['start_date'] && $data['end_date']) {
-                            $query->whereNotIn('id', function ($sub) use ($data) {
-                                $sub->select('id_karyawan')
-                                    ->from('absensi')
-                                    ->whereRaw('DATE(tgl_masuk) BETWEEN ? AND ?', [
-                                        $data['start_date'],
-                                        $data['end_date'],
-                                    ]);
-                            });
-                        }
-                    }),
+
 
             ])
             ->actions([

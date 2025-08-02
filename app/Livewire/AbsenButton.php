@@ -29,9 +29,11 @@ class AbsenButton extends Component
 
         if (!$absen) {
             $this->statusAbsen = 'belum_masuk';
-        } elseif ($absen && $absen->status === 'h' && is_null($absen->tgl_keluar)) {
-            $this->statusAbsen = 'masuk_belum_keluar';
-        } else {
+        }
+        // elseif ($absen && $absen->status === 'h' && is_null($absen->tgl_keluar)) {
+        //     $this->statusAbsen = 'masuk_belum_keluar';
+        // }
+        else {
             $this->statusAbsen = 'sudah_absen';
         }
     }

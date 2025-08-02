@@ -70,7 +70,7 @@
                 <th>Nama</th>
                 <th>NRP</th>
                 <th>Tanggal Masuk</th>
-                <th>Tanggal Keluar</th>
+                {{-- <th>Tanggal Keluar</th> --}}
                 {{-- under --}}
                 <th>Under</th>
                 <th>Lokasi Kerja</th>
@@ -86,13 +86,13 @@
                     <td>{{ $absen->karyawan->nama }}</td>
                     <td>{{ $absen->karyawan->nrp }}</td>
                     <td>{{ \Carbon\Carbon::parse($absen->tgl_masuk)->format('d/m/Y H:i') }}</td>
-                    <td>
+                    {{-- <td>
                         @if ($absen->tgl_keluar)
                             {{ \Carbon\Carbon::parse($absen->tgl_keluar)->format('d/m/Y H:i') }}
                         @else
                             -
                         @endif
-                    </td>
+                    </td> --}}
                     <td>{{ $absen->karyawan->kantor->nama }}</td>
                     <td>{{ $absen->karyawan->lokasi_kerja }}</td>
                     <td>

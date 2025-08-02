@@ -17,7 +17,7 @@
                 <tr>
                     <th>No</th>
                     <th>Tanggal Masuk</th>
-                    <th>Tanggal Keluar</th>
+                    {{-- <th>Tanggal Keluar</th> --}}
                     <th>Status</th>
                     <th>Keterangan</th>
                 </tr>
@@ -27,7 +27,7 @@
                     <tr>
                         <td>{{ $absensiList->firstItem() + $loop->index }}</td>
                         <td>{{ \Carbon\Carbon::parse($absensi->tgl_masuk)->format('d-m-Y H:i') }}</td>
-                        <td>{{ \Carbon\Carbon::parse($absensi->tgl_keluar)->format('d-m-Y H:i') }}</td>
+                        {{-- <td>{{ \Carbon\Carbon::parse($absensi->tgl_keluar)->format('d-m-Y H:i') }}</td> --}}
                         <td scope="row">
                             @switch($absensi->status)
                                 @case('h')

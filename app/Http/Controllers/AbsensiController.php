@@ -6,6 +6,7 @@ use App\Models\Absensi;
 use App\Models\Karyawan;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 class AbsensiController extends Controller
@@ -35,7 +36,7 @@ class AbsensiController extends Controller
         $today = now()->format('Y-m-d');
 
         $absenHariIni = Absensi::where('id_karyawan', $karyawan->id)
-            ->whereDate('tgl_masuk', $today)
+            ->whereDate(DB::raw('DATE(tgl_masuk)'), $today)
             ->first();
 
         if (!$absenHariIni) {
@@ -64,15 +65,10 @@ class AbsensiController extends Controller
         }
         // $absensi = $karyawan->absensi;
         $absensi = $karyawan->absensi()
-            ->whereBetween('tgl_masuk', [$startDate, $endDate])
+            ->whereBetween(DB::raw('DATE(tgl_masuk)'), [$startDate, $endDate])
             ->orderBy('tgl_masuk', 'asc')
             ->get();
 
-        // $startDate = $request->query('start_date');
-        // $endDate = $request->query('end_date');
-        // if ($startDate && $endDate) {
-        //     $absensi = $absensi->whereBetween('tgl_masuk', [$startDate, $endDate]);
-        // }
         // Hitung kehadiran
         $hadir = $absensi->where('status', 'h')->count();
         $izin = $absensi->where('status', 'i')->count();
@@ -108,7 +104,7 @@ class AbsensiController extends Controller
 
         // Ambil data absensi sesuai periode
         $absensi = $karyawan->absensi()
-            ->whereBetween('tgl_masuk', [$startDate, $endDate])
+            ->whereBetween(DB::raw('DATE(tgl_masuk)'), [$startDate, $endDate])
             ->orderBy('tgl_masuk', 'asc')
             ->get();
 
@@ -130,7 +126,7 @@ class AbsensiController extends Controller
         // exit;
 
         $absensi = $karyawan->absensi()
-            ->whereBetween('tgl_masuk', [$start_date, $end_date])
+            ->whereBetween(DB::raw('DATE(tgl_masuk)'), [$start_date, $end_date])
             ->orderBy('tgl_masuk')
             ->get();
 
@@ -143,15 +139,16 @@ class AbsensiController extends Controller
         $end_date = $request->query('end_date');
         $kantor = $request->query('kantor');
         $status = $request->query('status');
-        $karyawan = $request->query('karyawan');
-        // dd($startDate, $endDate, $kantor, $status, $karyawan);
+        // $karyawan = $request->query('karyawan');
+
+        // dd($start_date, $end_date, $kantor, $status, $karyawan);
         // exit;
         // Mulai query dengan eager load relasi karyawan
         $query = Absensi::with('karyawan.kantor');
 
         // Filter: Tanggal
         if ($start_date && $end_date) {
-            $query->whereBetween('tgl_masuk', [$start_date, $end_date]);
+            $query->whereBetween(DB::raw('DATE(tgl_masuk)'), [$start_date, $end_date]);
         }
 
         // Filter: Kantor (via relasi karyawan → kantor)
@@ -162,11 +159,11 @@ class AbsensiController extends Controller
         }
 
         // Filter: Karyawan
-        if ($karyawan) {
-            $query->whereHas('karyawan', function ($q) use ($karyawan) {
-                $q->where('nama', $karyawan);
-            });
-        }
+        // if ($karyawan) {
+        //     $query->whereHas('karyawan', function ($q) use ($karyawan) {
+        //         $q->where('nama', $karyawan);
+        //     });
+        // }
 
 
         // Filter: Status
