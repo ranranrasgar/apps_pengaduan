@@ -50,127 +50,119 @@
         th,
         td {
             font-size: 9px;
+            vertical-align: top;
+            word-break: break-word;
         }
 
-        /* Lebar per kolom (total sekitar 100%) */
         th:nth-child(1),
         td:nth-child(1) {
             width: 2.5%;
             text-align: center;
         }
 
-        /* No */
         th:nth-child(2),
         td:nth-child(2) {
             width: 6%;
         }
 
-        /* NRP */
         th:nth-child(3),
         td:nth-child(3) {
             width: 8%;
         }
 
-        /* NIK */
         th:nth-child(4),
         td:nth-child(4) {
             width: 9%;
         }
 
-        /* Nama */
         th:nth-child(5),
         td:nth-child(5) {
             width: 9%;
         }
 
-        /* Email */
         th:nth-child(6),
         td:nth-child(6) {
             width: 7%;
         }
 
-        /* No HP */
         th:nth-child(7),
         td:nth-child(7) {
             width: 6%;
         }
 
-        /* Tgl Lahir */
         th:nth-child(8),
         td:nth-child(8) {
             width: 5%;
         }
 
-        /* JK */
         th:nth-child(9),
         td:nth-child(9) {
             width: 5%;
         }
 
-        /* Agama */
         th:nth-child(10),
         td:nth-child(10) {
             width: 10%;
         }
 
-        /* Alamat */
         th:nth-child(11),
         td:nth-child(11) {
             width: 6%;
         }
 
-        /* Pendidikan */
         th:nth-child(12),
         td:nth-child(12) {
             width: 6%;
         }
 
-        /* Status Nikah */
         th:nth-child(13),
         td:nth-child(13) {
             width: 6%;
         }
 
-        /* Under/Kantor */
         th:nth-child(14),
         td:nth-child(14) {
             width: 7%;
         }
 
-        /* No Rek */
         th:nth-child(15),
         td:nth-child(15) {
             width: 6%;
         }
 
-        /* Tgl Masuk */
         th:nth-child(16),
         td:nth-child(16) {
             width: 6%;
         }
 
-        /* Jabatan */
         th:nth-child(17),
         td:nth-child(17) {
             width: 6%;
         }
 
-        /* Lokasi */
-
-        td {
-            vertical-align: top;
+        th:nth-child(18),
+        td:nth-child(18) {
+            width: 7%;
         }
     </style>
 </head>
 
 <body>
+    <table width="100%" style="border-collapse: collapse; border: none; margin-bottom: 20px;">
+        <tr>
+            {{-- Kolom Logo --}}
+            <td style="width: 70px; border: none;">
+                <img src="{{ $logo }}" alt="Logo" style="width: 60px; height: auto; border: none;">
+            </td>
 
-    <div class="header">
-        <h2>Laporan Data Karyawan</h2>
-        <div class="tanggal">
-            Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}
-        </div>
-    </div>
+            {{-- Kolom Judul dan Tanggal --}}
+            <td style="text-align: left; vertical-align: middle; border: none;">
+                <div style="font-size: 18px; font-weight: bold;">Laporan Data Karyawan</div>
+                <div style="font-size: 12px;">Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}</div>
+            </td>
+        </tr>
+    </table>
+
 
     <table>
         <thead>
@@ -195,7 +187,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($karyawans as $kar)
+            @foreach ($karyawan as $kar)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $kar->nrp ?? '-' }}</td>

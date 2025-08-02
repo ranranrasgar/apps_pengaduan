@@ -111,7 +111,11 @@ class RekapKehadiranResource extends Resource
                     ->label('Rekap')
                     ->icon('heroicon-o-paper-clip') // Icon Heroicon PDF-style
                     ->iconPosition(IconPosition::Before)     // (Optional) Posisi icon
-                    ->url(fn($record) => route('absensi.rekap.export', $record))
+                    ->url(fn($record) => route('absensi.rekap.export', [
+                        'karyawan' => $record->id,
+                        'start_date' => $livewire->filters['start_date'] ?? now()->startOfMonth()->toDateString(),
+                        'end_date'   => $livewire->filters['end_date'] ?? now()->endOfMonth()->toDateString(),
+                    ]))
                     ->openUrlInNewTab(),
 
                 Action::make('Export PDF')

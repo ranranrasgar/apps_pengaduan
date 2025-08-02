@@ -1,7 +1,8 @@
 <header class="navbar sticky-top flex-md-nowrap">
     <div class="col-md-3 col-lg-3 me-0 px-3 fs-6">
         <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url('/') }}">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo" width="30" height="30">
+
+            <img src="{{ asset('images/logo.png') }}" alt="Logo" style="width: 40px; height: 40px;">
             <span>{{ config('app.name', 'RRM') }}</span>
         </a>
     </div>
@@ -19,7 +20,6 @@
 
     <div class="navbar-nav me-lg-2">
         <div class="nav-item text-nowrap d-flex align-items-center">
-
 
             {{-- Notifikasi --}}
             <div class="dropdown ps-3">

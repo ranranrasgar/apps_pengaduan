@@ -6,44 +6,68 @@ use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\Karyawan;
 use Illuminate\Http\Request;
+use App\Exports\KaryawanExport;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Storage;
 
 class KaryawanController extends Controller
 {
 
+
     public function exportPdf(Request $request)
     {
-        $kantor = $request->query('id_kantor');
-        $kota = $request->query('kota');
-        $kelamin = $request->query('jenis_kelamin');
 
-        // dd(request()->all());
-        // exit;
+        $ids = session('export_karyawan', []);
+        // ambil logo
 
-        $karyawans = Karyawan::with(['user', 'kantor', 'pendidikan', 'status_pernikahan'])
-            ->when($kantor, function ($query) use ($kantor) {
-                $query->whereHas('kantor', function ($q) use ($kantor) {
-                    $q->where('nama', $kantor);
-                });
-            })
-            ->when($kota, function ($query) use ($kota) {
-                $query->whereHas('kantor', function ($q) use ($kota) {
-                    $q->where('kota', $kota);
-                });
-            })
-            ->when($kelamin, function ($query) use ($kelamin) {
-                $query->where('jenis_kelamin', $kelamin);
-            })
-            ->limit(100)
+        if (empty($ids)) {
+            return back()->with('error', 'Tidak ada data untuk diexport.');
+        }
+
+        $karyawan = Karyawan::with(['user', 'kantor', 'jabatan', 'pendidikan', 'status_pernikahan'])
+            ->whereIn('id', $ids)
             ->get();
 
-        $pdf = Pdf::loadView('pages.karyawan.print.exportpdf', compact('karyawans'))
+        $pdf = Pdf::loadView('pages.karyawan.print.exportpdf', compact('karyawan'))
             ->setPaper('A4', 'landscape');
 
         return $pdf->download('data_karyawan.pdf');
     }
+
+    public function exportExcel()
+    {
+        $ids = session('export_karyawan', []);
+
+        if (empty($ids)) {
+            return back()->with('error', 'Tidak ada data untuk diexport.');
+        }
+
+        return Excel::download(new KaryawanExport($ids), 'data_karyawan.xlsx');
+    }
+
+    public function exportPdfKryTidakAbsen(Request $request)
+    {
+        $ids = session('export_karyawan_tidak_hadir', []);
+
+        if (empty($ids)) {
+            return back()->with('error', 'Tidak ada data untuk diexport.');
+        }
+
+        $karyawan = Karyawan::with(['user', 'kantor', 'jabatan', 'pendidikan', 'status_pernikahan'])
+            ->whereIn('id', $ids)
+            ->get();
+
+        // Hapus session setelah data diambil
+        session()->forget('export_karyawan_tidak_hadir');
+
+        $pdf = Pdf::loadView('pages.karyawan.print.exportpdf-tidak-absen', compact('karyawan'))
+            ->setPaper('A4', 'landscape');
+
+        return $pdf->download('data_karyawan_tidak_absen.pdf');
+    }
+
 
     public function slipGaji()
     {

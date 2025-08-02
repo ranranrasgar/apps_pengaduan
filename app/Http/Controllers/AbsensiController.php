@@ -57,16 +57,22 @@ class AbsensiController extends Controller
     public function exportRekap(Karyawan $karyawan, Request $request)
     {
         // Ambil data absensi
+        $startDate = $request->query('start_date');
+        $endDate = $request->query('end_date');
+        if (!$startDate || !$endDate) {
+            return back()->with('error', 'Tanggal mulai dan akhir harus diisi.');
+        }
+        // $absensi = $karyawan->absensi;
+        $absensi = $karyawan->absensi()
+            ->whereBetween('tgl_masuk', [$startDate, $endDate])
+            ->orderBy('tgl_masuk', 'asc')
+            ->get();
+
         // $startDate = $request->query('start_date');
         // $endDate = $request->query('end_date');
-
-        $absensi = $karyawan->absensi;
-        // $absensi = $karyawan->absensi()
-        //     ->whereBetween('tgl_masuk', [$startDate, $endDate])
-        //     ->orderBy('tgl_masuk', 'asc')
-        //     ->get();
-
-
+        // if ($startDate && $endDate) {
+        //     $absensi = $absensi->whereBetween('tgl_masuk', [$startDate, $endDate]);
+        // }
         // Hitung kehadiran
         $hadir = $absensi->where('status', 'h')->count();
         $izin = $absensi->where('status', 'i')->count();
@@ -85,9 +91,12 @@ class AbsensiController extends Controller
             'cuti' => $cuti,
             'induksi' => $induksi,
             'off' => $off,
+            'start_date' => $startDate,
+            'end_date' => $endDate,
         ];
 
-        $pdf = Pdf::loadView('pages.absensi.print.rekap', $data);
+        $pdf = Pdf::loadView('pages.absensi.print.rekap', $data)
+            ->setPaper('A4', 'portrait');
 
         return $pdf->download('Rekap-Kehadiran-' . $karyawan->nama . '.pdf');
     }

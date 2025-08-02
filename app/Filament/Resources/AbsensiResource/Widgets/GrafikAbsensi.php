@@ -20,7 +20,7 @@ class GrafikAbsensi extends ChartWidget
     // Default: tampilkan hari ini
     protected function getFilter(): ?string
     {
-        return $this->filter ?? 'month';
+        return $this->filter ?? 'today';
     }
     protected function getData(): array
     {

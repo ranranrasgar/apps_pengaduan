@@ -94,16 +94,19 @@ class UserResource extends Resource
                                 ->email()
                                 ->required(),
 
-
-
                             TextInput::make('password')
                                 ->password()
                                 ->label('Password')
+                                // hanya hash kalau diisi
                                 ->dehydrateStateUsing(fn($state) => filled($state) ? Hash::make($state) : null)
+                                // tidak disimpan ke DB kalau kosong
+                                ->dehydrated(fn($state) => filled($state))
+                                // hanya required di halaman Create
                                 ->required(fn(Page $livewire) => $livewire instanceof \App\Filament\Resources\UserResource\Pages\CreateUser)
                                 ->rules(['nullable', 'min:8'])
                                 ->same('password_confirmation')
                                 ->live(),
+
 
                             TextInput::make('password_confirmation')
                                 ->password()
@@ -185,9 +188,6 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
-
-
-
                 TextColumn::make('name'),
                 TextColumn::make('email'),
 

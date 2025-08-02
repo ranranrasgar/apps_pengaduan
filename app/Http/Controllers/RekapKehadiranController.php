@@ -18,6 +18,10 @@ class RekapKehadiranController extends Controller
         $izin = $absensi->where('status', 'i')->count();
         $alfa = $absensi->where('status', 'a')->count();
         $sakit = $absensi->where('status', 's')->count();
+        $off = $absensi->where('status', 'o')->count();
+        $cuti = $absensi->where('status', 'c')->count();
+        $induksi = $absensi->where('status', 'k')->count();
+
 
         $data = [
             'karyawan' => $karyawan,
@@ -25,6 +29,9 @@ class RekapKehadiranController extends Controller
             'izin' => $izin,
             'alfa' => $alfa,
             'sakit' => $sakit,
+            'cuti' => $cuti,
+            'induksi' => $induksi,
+            'off' => $off,
         ];
 
         $pdf = Pdf::loadView('absensi.rekap', $data);

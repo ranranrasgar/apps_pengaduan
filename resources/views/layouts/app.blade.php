@@ -33,6 +33,9 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+
     <script>
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/service-worker.js')
@@ -73,44 +76,6 @@
                     </div>
                 </div>
             @endif
-
-            {{-- <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999">
-                @if (session('success'))
-                    <div class="toast align-items-center text-white bg-success border-0 show" role="alert"
-                        aria-live="assertive" aria-atomic="true">
-                        <div class="d-flex">
-                            <div class="toast-body">
-                                {{ session('success') }}
-                            </div>
-                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                                aria-label="Close"></button>
-                        </div>
-                    </div>
-                @elseif (session('info'))
-                    <div class="toast align-items-center text-white bg-info border-0 show" role="alert"
-                        aria-live="assertive" aria-atomic="true">
-                        <div class="d-flex">
-                            <div class="toast-body">
-                                {{ session('info') }}
-                            </div>
-                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                                aria-label="Close"></button>
-                        </div>
-                    </div>
-                @elseif (session('error'))
-                    <div class="toast align-items-center text-white bg-danger border-0 show" role="alert"
-                        aria-live="assertive" aria-atomic="true">
-                        <div class="d-flex">
-                            <div class="toast-body">
-                                {{ session('error') }}
-                            </div>
-                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                                aria-label="Close"></button>
-                        </div>
-                    </div>
-                @endif
-            </div> --}}
-
             {{-- Pesan --}}
             {{-- <main class="main-wrapper col-md-9 ms-sm-auto py-4 col-lg-9 px-md-4 border-start"> --}}
             <main class="main-wrapper col-lg-10 border-start ms-sm-auto">
@@ -134,6 +99,9 @@
     <script src="{{ asset('fe/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('fe/js/apexcharts.min.js') }}"></script>
     <script src="{{ asset('fe/js/custom.js') }}"></script>
+    {{-- <!-- Bootstrap JS Bundle (Termasuk Popper.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> --}}
+
 
     @livewireScripts
     <script>

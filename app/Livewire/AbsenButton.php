@@ -78,7 +78,8 @@ class AbsenButton extends Component
             ->first();
         // Tentukan status UI sesuai jenis absen
         if ($status === 'h') {
-            $this->statusAbsen = 'masuk_belum_keluar'; // Tampilkan tombol keluar
+            // $this->statusAbsen = 'masuk_belum_keluar'; // Tampilkan tombol keluar
+            $this->statusAbsen = 'sudah_absen'; // Langsung disable tombol
         } else {
             $this->statusAbsen = 'sudah_absen'; // Langsung disable tombol
         }

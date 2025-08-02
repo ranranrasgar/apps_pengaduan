@@ -45,7 +45,7 @@ class ListPengaduans extends ListRecords
 
                     $query = array_filter($params);
 
-                    $url = \URL::route('pelaporan.export.all', $query);
+                    $url = URL::route('pelaporan.export.all', $query);
 
                     return redirect()->away($url);
                 })

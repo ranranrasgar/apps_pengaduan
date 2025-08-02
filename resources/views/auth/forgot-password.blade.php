@@ -30,7 +30,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('password.email') }}">
+                <form class="custom-form" method="POST" action="{{ route('password.email') }}">
                     @csrf
 
                     <div class="mb-3">

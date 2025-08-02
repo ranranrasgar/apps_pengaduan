@@ -32,10 +32,10 @@ class PengaduanJenisResource extends Resource
     protected static ?string $slug = 'data-jenis-pelaporan';
     protected static ?string $pluralModelLabel = 'Data Jenis Pelaporan';
 
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Filament::auth()->user()?->can('view_pengaduan');
-    }
+    // public static function shouldRegisterNavigation(): bool
+    // {
+    //     return Filament::auth()->user()?->can('view_pengaduan');
+    // }
     public static function form(Form $form): Form
     {
         return $form

@@ -40,17 +40,15 @@ class PengaduanFoto extends Model
         });
     }
 
-    // app/Models/PengaduanFoto.php
     public function getBase64Attribute()
     {
-        $filePath = $this->foto; // contoh: 'pengaduan_fotos/namafile.jpg'
-
-        if ($filePath && Storage::disk('public')->exists($filePath)) {
-            $type = pathinfo($filePath, PATHINFO_EXTENSION);
-            $data = Storage::disk('public')->get($filePath);
-            return 'data:image/' . $type . ';base64,' . base64_encode($data);
+        $path = storage_path('app/public/' . $this->foto); // Asumsikan fotonya disimpan di storage/app/public
+        if (!file_exists($path)) {
+            return null;
         }
 
-        return null;
+        $type = pathinfo($path, PATHINFO_EXTENSION);
+        $data = file_get_contents($path);
+        return 'data:image/' . $type . ';base64,' . base64_encode($data);
     }
 }

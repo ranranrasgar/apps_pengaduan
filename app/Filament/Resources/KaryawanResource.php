@@ -204,7 +204,7 @@ class KaryawanResource extends Resource
                         }
                     }),
 
-                Tables\Filters\SelectFilter::make('kantor')
+                Tables\Filters\SelectFilter::make('id_kantor')
                     ->label('Under')
                     ->options(function () {
                         return \App\Models\Kantor::query()
@@ -219,23 +219,7 @@ class KaryawanResource extends Resource
                             });
                         }
                     }),
-                // Filter Kota Kantor (asumsi relasi kantor punya field kota)
-                Tables\Filters\SelectFilter::make('kota')
-                    ->label('Kota')
-                    ->options(function () {
-                        return \App\Models\Karyawan::query()
-                            ->select('kota')
-                            ->whereNotNull('kota') // Hindari value null
-                            ->distinct()
-                            ->pluck('kota', 'kota')
-                            ->toArray();
-                    })
-                    ->attribute('kota')
-                    ->query(function ($query, $data) {
-                        if ($data['value']) {
-                            $query->where('kota', $data['value']);
-                        }
-                    }),
+
                 SelectFilter::make('id_jabatan')
                     ->label('Jabatan')
                     ->relationship('jabatan', 'nama'),
