@@ -12,15 +12,9 @@
     @endpush
 
     @if ($statusAbsen === 'belum_masuk')
+        <h5 class="mb-4 text-center">Silahkan Absen</h5>
         <div class="d-flex flex-wrap gap-3 justify-content-center">
-            @foreach ([
-                ['kode' => 'h', 'label' => 'Hadir', 'class' => 'btn-primary', 'icon' => 'bi-check-lg'],
-                ['kode' => 's', 'label' => 'Sakit', 'class' => 'btn-danger', 'icon' => 'bi-emoji-frown'],
-                ['kode' => 'i', 'label' => 'Izin', 'class' => 'btn-warning text-white', 'icon' => 'bi-file-earmark-text'],
-                ['kode' => 'a', 'label' => 'Alfa', 'class' => 'btn-dark', 'icon' => 'bi-x-lg'],
-                ['kode' => 'c', 'label' => 'Cuti', 'class' => 'btn-secondary', 'icon' => 'bi-power'],
-                ['kode' => 'o', 'label' => 'Off', 'class' => 'btn-success', 'icon' => 'bi-briefcase'],
-                ['kode' => 'k', 'label' => 'Induksi', 'class' => 'btn-info text-white', 'icon' => 'bi-lightbulb']] as $btn)
+            @foreach ([['kode' => 'h', 'label' => 'Hadir', 'class' => 'btn-primary', 'icon' => 'bi-check-lg'], ['kode' => 's', 'label' => 'Sakit', 'class' => 'btn-danger', 'icon' => 'bi-emoji-frown'], ['kode' => 'i', 'label' => 'Izin', 'class' => 'btn-warning text-white', 'icon' => 'bi-file-earmark-text'], ['kode' => 'a', 'label' => 'Alfa', 'class' => 'btn-dark', 'icon' => 'bi-x-lg'], ['kode' => 'c', 'label' => 'Cuti', 'class' => 'btn-secondary', 'icon' => 'bi-power'], ['kode' => 'o', 'label' => 'Off', 'class' => 'btn-success', 'icon' => 'bi-briefcase'], ['kode' => 'k', 'label' => 'Induksi', 'class' => 'btn-info text-white', 'icon' => 'bi-lightbulb']] as $btn)
                 <div class="text-center">
                     <button type="button" class="btn rounded-circle btn-absen {{ $btn['class'] }}"
                         wire:click="$set('selectedStatus', '{{ $btn['kode'] }}')" data-bs-toggle="modal"
@@ -32,6 +26,7 @@
             @endforeach
         </div>
     @elseif ($statusAbsen === 'masuk_belum_keluar')
+        <h5 class="mb-4 text-center">Silahkan Absen</h5>
         <button type="button" wire:click="absenKeluar" class="btn btn-outline-danger w-100 btn-absen rounded-3">
             <i class="bi bi-box-arrow-left me-2"></i> Absen Keluar
         </button>
@@ -63,8 +58,8 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Apakah Anda yakin ingin absen 
-                    <strong>{{ $statusMap[$selectedStatus] ?? '...' }}</strong> 
+                    Apakah Anda yakin ingin absen
+                    <strong>{{ $statusMap[$selectedStatus] ?? '...' }}</strong>
                     hari ini?
                 </div>
                 <div class="modal-footer">

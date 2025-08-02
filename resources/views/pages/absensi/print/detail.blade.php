@@ -40,7 +40,23 @@
 
 <body>
 
-    <h2>DATA KEHADIRAN</h2>
+    <table width="100%" style="border-collapse: collapse; border: none; margin-bottom: 20px;">
+        <tr>
+            {{-- Kolom Logo --}}
+            <td style="width: 70px; border: none;">
+                <img src="{{ $logo }}" alt="Logo" style="width: 60px; height: auto; border: none;">
+            </td>
+
+            {{-- Kolom Judul dan Tanggal --}}
+            <td style="text-align: left; vertical-align: middle; border: none;">
+                <div style="font-size: 18px; font-weight: bold;">Laporan Data Absensi Karyawan</div>
+                {{-- <div style="font-size: 10px;">Periode: {{ \Carbon\Carbon::parse($start_date)->format('d/m/Y') }} s/d
+                    {{ \Carbon\Carbon::parse($end_date)->format('d/m/Y') }}</div> --}}
+                <div style="font-size: 10px;">Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}</div>
+
+            </td>
+        </tr>
+    </table>
 
     <div class="info">
         <p><strong>NRP :</strong> {{ $karyawan->nrp }}</p>

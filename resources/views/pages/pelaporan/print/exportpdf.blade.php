@@ -108,13 +108,28 @@
 
 <body>
 
-    <div class="header">
-        <h2>Laporan Data Pelaporan</h2>
-        <div class="tanggal">
-            Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}
-        </div>
-    </div>
+    <table width="100%" style="border-collapse: collapse; border: none; margin-bottom: 20px;">
+        <tr>
+            {{-- Kolom Logo --}}
+            <td style="width: 70px; border: none;">
+                <img src="{{ $logo }}" alt="Logo" style="width: 60px; height: auto; border: none;">
+            </td>
 
+            {{-- Kolom Judul dan Tanggal --}}
+            <td style="text-align: left; vertical-align: middle; border: none;">
+                <div style="font-size: 18px; font-weight: bold;">Laporan Data Pelaporan</div>
+                {{-- <div style="font-size: 10px;">Periode: {{ \Carbon\Carbon::parse($start_date)->format('d/m/Y') }} s/d
+                    {{ \Carbon\Carbon::parse($end_date)->format('d/m/Y') }}</div> --}}
+                <div style="font-size: 10px;">Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}</div>
+
+            </td>
+        </tr>
+    </table>
+
+    <div class="info">
+        <p><strong>Periode :</strong> {{ \Carbon\Carbon::parse($start_date)->format('d/m/Y') }} s/d
+            {{ \Carbon\Carbon::parse($end_date)->format('d/m/Y') }}</p>
+    </div>
     <table>
         <thead>
             <tr>
@@ -142,10 +157,11 @@
                         @php
                             $foto = $data->relasifoto->first();
                         @endphp
-                        @if ($foto && $foto->base64)
+                        @if ($foto)
+                            {{-- Gunakan base64 dari model --}}
                             <img src="{{ $foto->base64 }}" alt="Foto">
                         @else
-                            Tidak ada foto
+                            <img src="{{ $foto }}" alt="Foto">
                         @endif
                     </td>
                 </tr>

@@ -7,7 +7,7 @@
 
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h5 class="mb-0">Daftar Absensi</h5>
+        <h5 class="mb-0">Data Absensi</h5>
         {{-- <a href="{{ route('pelaporan.create') }}" class="btn btn-primary">+</a> --}}
     </div>
 
@@ -44,6 +44,18 @@
 
                                 @case('a')
                                     <span class="badge text-bg-warning">Alfa</span>
+                                @break
+
+                                @case('c')
+                                    <span class="badge text-bg-warning">Cuti</span>
+                                @break
+
+                                @case('o')
+                                    <span class="badge text-bg-secondary">Off</span>
+                                @break
+
+                                @case('k')
+                                    <span class="badge text-bg-secondary">Induksi</span>
                                 @break
 
                                 @default

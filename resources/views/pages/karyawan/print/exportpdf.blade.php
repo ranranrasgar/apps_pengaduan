@@ -148,13 +148,21 @@
 </head>
 
 <body>
+    <table width="100%" style="border-collapse: collapse; border: none; margin-bottom: 20px;">
+        <tr>
+            {{-- Kolom Logo --}}
+            <td style="width: 70px; border: none;">
+                <img src="{{ $logo }}" alt="Logo" style="width: 60px; height: auto; border: none;">
+            </td>
 
-    <div class="header">
-        <h2>Laporan Data Karyawan</h2>
-        <div class="tanggal">
-            Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}
-        </div>
-    </div>
+            {{-- Kolom Judul dan Tanggal --}}
+            <td style="text-align: left; vertical-align: middle; border: none;">
+                <div style="font-size: 18px; font-weight: bold;">Laporan Data Karyawan</div>
+                <div style="font-size: 12px;">Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}</div>
+            </td>
+        </tr>
+    </table>
+
 
     <table>
         <thead>
@@ -179,7 +187,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($karyawans as $kar)
+            @foreach ($karyawan as $kar)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $kar->nrp ?? '-' }}</td>

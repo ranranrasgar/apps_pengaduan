@@ -29,15 +29,17 @@
     <x-himbauan-layout />
 
     <div class="custom-block bg-white w-100 mt-4" id="absen-box" style="display: block;">
-        <h5 class="mb-4">Silahkan Absen</h5>
+        {{-- <h5 class="mb-4 text-center">Silahkan Absen</h5> --}}
+        <!-- Datetime berjalan -->
+        <p id="datetime" class="text-center fw-bold mb-4" style="font-size: 1.1rem;">
+            {{ \Carbon\Carbon::now()->format('d F Y H:i:s') }}
+        </p>
         <livewire:absen-button />
-
     </div>
 
     {{-- History Absensi --}}
     <div class="custom-block bg-white w-100 mt-4" id="history-box" style="display: none;">
-        <h5 class="mb-4">History Absensi</h5>
-
+        <h5 class="mb-4 text-center">History Absensi</h5>
         @if ($absensi->isEmpty())
             <p class="text-muted">Belum ada data absensi.</p>
         @else
@@ -143,5 +145,26 @@
                 historyBox.style.display = historyBox.style.display === 'none' ? 'block' : 'none';
             });
         });
+    </script>
+    {{-- Script untuk waktu berjalan --}}
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false,
+                timeZone: 'Asia/Makassar' // WITA
+            };
+            document.getElementById('datetime').innerText = now.toLocaleString('id-ID', options);
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); // initial call
     </script>
 @endsection

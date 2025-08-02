@@ -40,7 +40,23 @@
 
 <body>
 
-    <h2>Rekap Kehadiran Karyawan</h2>
+    <table width="100%" style="border-collapse: collapse; border: none; margin-bottom: 20px;">
+        <tr>
+            {{-- Kolom Logo --}}
+            <td style="width: 70px; border: none;">
+                <img src="{{ $logo }}" alt="Logo" style="width: 60px; height: auto; border: none;">
+            </td>
+
+            {{-- Kolom Judul dan Tanggal --}}
+            <td style="text-align: left; vertical-align: middle; border: none;">
+                <div style="font-size: 18px; font-weight: bold;">Laporan Data Absensi</div>
+                {{-- <div style="font-size: 10px;">Periode: {{ \Carbon\Carbon::parse($start_date)->format('d/m/Y') }} s/d
+                    {{ \Carbon\Carbon::parse($end_date)->format('d/m/Y') }}</div> --}}
+                <div style="font-size: 10px;">Dicetak: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}</div>
+
+            </td>
+        </tr>
+    </table>
 
     <div class="info">
         <p><strong>Periode :</strong> {{ \Carbon\Carbon::parse($start_date)->format('d/m/Y') }} s/d
@@ -52,9 +68,13 @@
             <tr>
                 <th>No</th>
                 <th>Nama</th>
-                <th>Nik</th>
+                <th>NRP</th>
                 <th>Tanggal Masuk</th>
                 <th>Tanggal Keluar</th>
+                {{-- under --}}
+                <th>Under</th>
+                <th>Lokasi Kerja</th>
+
                 <th>Status</th>
             </tr>
         </thead>
@@ -64,7 +84,7 @@
 
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $absen->karyawan->nama }}</td>
-                    <td>{{ $absen->karyawan->nik }}</td>
+                    <td>{{ $absen->karyawan->nrp }}</td>
                     <td>{{ \Carbon\Carbon::parse($absen->tgl_masuk)->format('d/m/Y H:i') }}</td>
                     <td>
                         @if ($absen->tgl_keluar)
@@ -73,6 +93,8 @@
                             -
                         @endif
                     </td>
+                    <td>{{ $absen->karyawan->kantor->nama }}</td>
+                    <td>{{ $absen->karyawan->lokasi_kerja }}</td>
                     <td>
                         @php
                             $statusMap = [

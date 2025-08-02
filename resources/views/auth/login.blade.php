@@ -26,66 +26,28 @@
                         </ul>
                     </div>
                 @endif
-                {{-- <h6 class="mb-4">User Login</h6> --}}
-                {{-- <form method="POST" action="{{ route('password.email') }}"> --}}
-                <form action="{{ route('login') }}" method="POST" role="form">
-                    {{-- <form method="POST" action="{{ route('login') }}"> --}}
+                <form class="custom-form" action="{{ route('login') }}" method="POST" role="form">
                     @csrf
-
                     <div class="mb-3">
-                        {{-- <label for="email" class="form-label">Email address</label> --}}
-
                         <input class="form-control" type="email" name="email" id="email" value="{{ old('email') }}"
                             placeholder="Masukan email" required autofocus
                             class="form-control @error('email') is-invalid @enderror">
-
-                        {{-- <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus
-                            class="form-control @error('email') is-invalid @enderror"> --}}
                     </div>
-
                     <div class="mb-3">
-
-                        {{-- <label for="password" class="form-label">Password</label> --}}
-
                         <input class="form-control" type="password" name="password" id="password"
                             value="{{ old('email') }}" placeholder="Masukan password" required autofocus
                             class="form-control @error('password') is-invalid @enderror">
-
-
-                        {{-- <input type="password" name="password" id="password" required
-                            class="form-control @error('password') is-invalid @enderror"> --}}
                     </div>
-
                     <div class="mb-3 form-check">
                         <input type="checkbox" name="remember" id="remember" class="form-check-input"
                             {{ old('remember') ? 'checked' : '' }}>
                         <label class="form-check-label" for="remember">Remember Me</label>
                     </div>
-
-
-                    {{-- <div class="mb-3">
-                        <input class="form-control" type="email" name="email" id="email"
-                            placeholder="example@example.com" value="{{ old('email') }}" required autofocus>
-                    </div>
-
                     <div class="d-flex">
-                        <button type="submit" class="form-control">Kirim Link Reset Password</button>
-                    </div>
-
-                     --}}
-                    <div class="d-flex">
+                        {{-- <button type="submit" class="form-control">Login</button> --}}
                         <button type="submit" class="form-control">Login</button>
-
-
-                        {{-- <button type="button" class="form-control me-3">
-                            Reset
-                        </button>
-
-                        <button type="submit" class="form-control ms-2">
-                            Update
-                        </button> --}}
+                        {{-- // <button type="submit" class="form-control">Kirim Link Reset Password</button> --}}
                     </div>
-
 
                     <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
                         @if (Route::has('password.request'))
@@ -94,15 +56,6 @@
                             </a>
                         @endif
                     </div>
-
-                    {{-- <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
-                        @if (Route::has('password.request'))
-                            <a href="{{ route('password.request') }}" class="text-decoration-none">
-                                Forgot your password?
-                            </a>
-                        @endif
-                    </div> --}}
-
                 </form>
             </div>
         </div>

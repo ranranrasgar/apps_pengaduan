@@ -97,9 +97,14 @@ Route::middleware(['auth'])->group(function () {
 
     Route::prefix('karyawan')->name('karyawan.')->group(function () {
         Route::get('/karyawan/export-pdf', [KaryawanController::class, 'exportPdf'])->name('export-pdf');
+        Route::get('/karyawan-tidak-hadir/export-pdf', [KaryawanController::class, 'exportPdfKryTidakAbsen'])->name('export-pdf-tidak-absen');
         Route::get('/penggajian/slip-gaji', [KaryawanController::class, 'slipGaji'])->name('penggajian.index');
         Route::get('/karyawan/edit', [KaryawanController::class, 'edit'])->name('edit');
         Route::put('/karyawan/update', [KaryawanController::class, 'update'])->name('update');
+
+        // excell
+        Route::get('/karyawan/export-excel', [KaryawanController::class, 'exportExcel'])->name('export-excel');
+
 
         // Route::get('/profile/karyawan', [KaryawanController::class, 'edit'])->name('profile.karyawan.edit');
         // Route::put('/profile/karyawan', [KaryawanController::class, 'update'])->name('profile.karyawan.update');

@@ -4,12 +4,14 @@ namespace App\Providers;
 
 use App\Models\Himbauan;
 use App\Models\Pengaduan;
+use App\Traits\HasBase64Helper;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+    use HasBase64Helper;
     /**
      * Register any application services.
      */
@@ -23,6 +25,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Share logo ke semua view
+        $logoPath = public_path('images/logo.png');
+        if (file_exists($logoPath)) {
+            $logo = $this->convertToBase64($logoPath);
+            View::share('logo', $logo);
+        }
+
         View::composer('*', function ($view) {
             $user = Auth::user();
             $defaultFoto = asset('fe/images/medium-shot-happy-man-smiling.jpg');

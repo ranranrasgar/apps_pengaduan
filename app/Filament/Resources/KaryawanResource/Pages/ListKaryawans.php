@@ -19,12 +19,38 @@ class ListKaryawans extends ListRecords
             Action::make('export_all')
                 ->label('Export PDF')
                 ->icon('heroicon-o-arrow-down-tray')
-                ->url(fn() => route('karyawan.export-pdf') . '?' . http_build_query([
-                    'id_kantor' => request()->input('tableFilters.id_kantor.value') ?? null,
-                    'kota'   => request()->input('tableFilters.kota.value') ?? null,
-                    'jenis_kelamin'     => request()->input('tableFilters.jenis_kelamin.value') ?? null,
-                ]))
-                ->openUrlInNewTab(),
+                ->requiresConfirmation()
+                ->modalHeading('Yakin ingin export data absensi?')
+                ->modalDescription('Data yang diexport akan berdasarkan filter periode dan status yang dipilih.')
+                ->modalSubmitActionLabel('Ya')
+                ->modalCancelActionLabel('Tidak')
+                ->action(function (array $data, \Livewire\Component $livewire) {
+                    // Ambil semua data yang difilter (bukan dari getTableFilters)
+                    $filteredData = $livewire->getFilteredTableQuery()->get();
+
+                    // Simpan ke session (sementara) untuk dibaca di route export
+                    session(['export_karyawan' => $filteredData->pluck('id')->toArray()]);
+
+                    return redirect()->route('karyawan.export-pdf');
+                }),
+
+
+            Action::make('export_excel')
+                ->label('Export Excel')
+                ->icon('heroicon-o-document-text')
+                ->requiresConfirmation()
+                ->modalHeading('Yakin ingin export data karyawan ke Excel?')
+                ->modalDescription('Data yang diexport akan berdasarkan filter periode dan status yang dipilih.')
+                ->modalSubmitActionLabel('Ya')
+                ->modalCancelActionLabel('Tidak')
+                ->action(function (array $data, \Livewire\Component $livewire) {
+                    $filteredData = $livewire->getFilteredTableQuery()->get();
+
+                    session(['export_karyawan' => $filteredData->pluck('id')->toArray()]);
+
+                    return redirect()->route('karyawan.export-excel');
+                }),
+
 
         ];
     }

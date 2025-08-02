@@ -66,9 +66,8 @@
 
         {{-- Tombol Aksi --}}
         <div class="d-flex mt-4 gap-2">
-            <button type="button" class="btn btn-outline-secondary w-100 fw-bold"
-                onclick="window.history.back()">Kembali</button>
-            <button type="submit" class="btn btn-primary w-100 fw-bold">Simpan</button>
+            <button type="button" class="form-control" onclick="window.history.back()">Kembali</button>
+            <button type="submit" class="form-control">Simpan</button>
         </div>
     </form>
 

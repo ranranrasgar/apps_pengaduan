@@ -36,10 +36,11 @@ class ListAbsensis extends ListRecords
 
                     $query = array_filter($params);
 
-                    $url = \URL::route('absensi.export.all', $query);
+                    $url = URL::route('absensi.export.all', $query);
 
                     return redirect()->away($url);
                 })
+
                 ->openUrlInNewTab(),
         ];
     }
