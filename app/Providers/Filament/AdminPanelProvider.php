@@ -19,6 +19,7 @@ use App\Filament\Resources\SlipGajiResource;
 use App\Filament\Resources\PengaduanResource;
 use App\Filament\Resources\PendidikanResource;
 use App\Filament\Resources\PenggajianResource;
+use App\Filament\Resources\AbsensiCutiResource;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -135,6 +136,11 @@ class AdminPanelProvider extends PanelProvider
                             NavigationItem::make('Tidak Absen')
                                 ->visible(fn() => Filament::auth()->user()?->can('view_karyawan::tidak::hadir'))
                                 ->url(fn() => KaryawanTidakHadirResource::getUrl())
+                                ->icon('heroicon-o-clock'),
+
+                            NavigationItem::make('Cuti')
+                                ->visible(fn() => Filament::auth()->user()?->can('view_karyawan'))
+                                ->url(fn() => AbsensiCutiResource::getUrl())
                                 ->icon('heroicon-o-clock'),
 
                             NavigationItem::make('Penggajian')

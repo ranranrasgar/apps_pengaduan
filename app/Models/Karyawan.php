@@ -79,4 +79,9 @@ class Karyawan extends Model
     {
         return $this->belongsTo(Jabatan::class, 'id_jabatan');
     }
+
+    public function absensi_cuti()
+    {
+        return $this->hasMany(AbsensiCuti::class, 'id_karyawan');
+    }
 }

@@ -3,9 +3,10 @@
 namespace App\Filament\Resources\AbsensiResource\Pages;
 
 use Filament\Actions\Action;
+use Filament\Actions\CreateAction;
+use Illuminate\Support\Facades\URL;
 use Filament\Resources\Pages\ListRecords;
 use App\Filament\Resources\AbsensiResource;
-use Illuminate\Support\Facades\URL;
 
 class ListAbsensis extends ListRecords
 {
@@ -14,6 +15,8 @@ class ListAbsensis extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            CreateAction::make(),
+
             Action::make('export_all')
                 ->label('Export PDF')
                 ->icon('heroicon-o-arrow-down-tray')

@@ -54,12 +54,7 @@ class AbsensiResource extends Resource
                 //     ->label('Karyawan')
                 //     ->placeholder('Pilih Karyawan'),
                 Select::make('id_karyawan')
-                    ->relationship('karyawan', 'nama')
-                    ->disabled(),
-
-                DateTimePicker::make('tgl_masuk')
-                    ->disabled(),
-                DateTimePicker::make('tgl_keluar'),
+                    ->relationship('karyawan', 'nama'),
                 Select::make('status')
                     ->options([
                         'h' => 'Hadir',
@@ -71,6 +66,9 @@ class AbsensiResource extends Resource
                         'k' => 'Induksi',
                     ])
                     ->required(),
+                DateTimePicker::make('tgl_masuk'),
+                DateTimePicker::make('tgl_keluar'),
+
                 TextInput::make('keterangan'),
             ]);
     }

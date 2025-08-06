@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Absensi;
 use App\Models\Karyawan;
+use App\Models\AbsensiCuti;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +24,9 @@ class AbsensiController extends Controller
         }
         return view('pages.absensi.index', compact('absensiList'));
     }
+    //  Fungsi untuk cek jika karyawan sedang cuti/sakit pada hari ini dan ambil statusnya Cuti atau Sakit
+
+
 
     public function absenKeluar()
     {

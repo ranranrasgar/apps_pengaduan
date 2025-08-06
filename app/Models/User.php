@@ -70,4 +70,9 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->hasOne(Karyawan::class, 'id_user');
     }
+
+    public function absensi_cuti()
+    {
+        return $this->hasMany(AbsensiCuti::class, 'id_user');
+    }
 }

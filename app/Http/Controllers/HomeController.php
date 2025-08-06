@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Absensi;
 use App\Models\Pengaduan;
+use App\Models\AbsensiCuti;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -47,6 +48,9 @@ class HomeController extends Controller
             } elseif ($absenHariIni && $absenHariIni->tgl_keluar) {
                 $statusAbsen = 'sudah_keluar';
             }
+            // Get status Cuti
+            $cutiSakit = $this->CekCutiSakit();
+
 
             return view('pages.dashboard', [
                 'lastDigits' => $lastDigits,
@@ -58,6 +62,7 @@ class HomeController extends Controller
                 'foto' => $foto,
                 'statusAbsen' => $statusAbsen,
                 'absenHariIni' => $absenHariIni,
+                'cutiSakit' => $cutiSakit,
             ]);
         }
 
@@ -69,6 +74,18 @@ class HomeController extends Controller
         // Role tidak dikenali
         abort(403, 'Akses ditolak.');
     }
+
+    public function CekCutiSakit()
+    {
+        $karyawanId = Auth::user()->karyawan->id;
+        $today = now()->format('Y-m-d');
+        return AbsensiCuti::where('id_karyawan', $karyawanId)
+            ->whereRaw('DATE(tgl_mulai) <= ?', [$today])
+            ->whereRaw('DATE(tgl_selesai) >= ?', [$today])
+            ->first();
+        //  return $cutiSakit ? true : false;
+    }
+
 
     public function GetPengaduan()
     {

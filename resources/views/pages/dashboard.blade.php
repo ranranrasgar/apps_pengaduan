@@ -34,7 +34,14 @@
         <p id="datetime" class="text-center fw-bold mb-4" style="font-size: 1.1rem;">
             {{ \Carbon\Carbon::now()->format('d F Y H:i:s') }}
         </p>
-        <livewire:absen-button />
+        {{-- ambil data dari controller absensi status cuti atau sakit --}}
+        {{-- c = Cuti dan s Sakit --}}
+
+        @if ($cutiSakit)
+            <p class="text-danger text-center">Anda sedang dalam {{ $cutiSakit->status == 'c' ? 'Cuti' : 'Sakit' }}.</p>
+        @else
+            <livewire:absen-button />
+        @endif
     </div>
 
     {{-- History Absensi --}}

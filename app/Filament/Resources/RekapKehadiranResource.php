@@ -52,7 +52,9 @@ class RekapKehadiranResource extends Resource
                     ->rowIndex(), // Nomor urut otomatis
 
                 Tables\Columns\TextColumn::make('nama')
-                    ->label('Nama'),
+                    ->label('Nama')
+                    ->searchable()
+                    ->sortable(),
 
                 Tables\Columns\TextColumn::make('hadir_count')
                     ->label('Hadir')

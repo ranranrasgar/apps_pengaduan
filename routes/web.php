@@ -93,6 +93,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/detail/{karyawan}/export', [AbsensiController::class, 'exportDetail'])->name('detail.export');
         Route::get('/detail/{karyawan}/print', [AbsensiController::class, 'print'])->name('detail.print');
         Route::get('/absensi/export', [AbsensiController::class, 'exportAll'])->name('export.all');
+        Route::get('/absensi/cuti-sakit', [AbsensiController::class, 'CekCutiSakit'])->name('cuti-sakit');
     });
 
     Route::prefix('karyawan')->name('karyawan.')->group(function () {
