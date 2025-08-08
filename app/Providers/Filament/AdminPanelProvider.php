@@ -143,20 +143,20 @@ class AdminPanelProvider extends PanelProvider
                                 ->url(fn() => AbsensiCutiResource::getUrl())
                                 ->icon('heroicon-o-clock'),
 
-                            NavigationItem::make('Penggajian')
-                                ->visible(fn() => Filament::auth()->user()?->can('view_penggajian'))
-                                ->url(fn() => PenggajianResource::getUrl())
-                                ->icon('heroicon-o-currency-dollar'),
+                            // NavigationItem::make('Penggajian')
+                            //     ->visible(fn() => Filament::auth()->user()?->can('view_penggajian'))
+                            //     ->url(fn() => PenggajianResource::getUrl())
+                            //     ->icon('heroicon-o-currency-dollar'),
 
                             NavigationItem::make('Slip Gaji')
                                 ->visible(fn() => Filament::auth()->user()?->can('view_slip::gaji'))
                                 ->url(fn() => SlipGajiResource::getUrl())
                                 ->icon('heroicon-o-document-text'),
 
-                            NavigationItem::make('Rekap Kehadiran')
-                                ->visible(fn() => Filament::auth()->user()?->can('view_rekap::kehadiran'))
-                                ->url(fn() => RekapKehadiranResource::getUrl())
-                                ->icon('heroicon-o-chart-bar'),
+                            // NavigationItem::make('Rekap Kehadiran')
+                            //     ->visible(fn() => Filament::auth()->user()?->can('view_rekap::kehadiran'))
+                            //     ->url(fn() => RekapKehadiranResource::getUrl())
+                            //     ->icon('heroicon-o-chart-bar'),
 
                         ]),
                     NavigationGroup::make('Master Data')

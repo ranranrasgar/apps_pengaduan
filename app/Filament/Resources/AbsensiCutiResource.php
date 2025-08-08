@@ -24,13 +24,16 @@ class AbsensiCutiResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                // id_use di isi oleh user yg sedang login - hide
+                // form menampilkan smeua inputan yg ada di model Absen
+
                 Hidden::make('id_user')
                     ->default(fn() => Auth::id()),
+
                 Select::make('id_karyawan')
                     ->relationship('karyawan', 'nama')
                     ->required()
@@ -38,6 +41,7 @@ class AbsensiCutiResource extends Resource
                     ->searchable()
                     ->label('Karyawan')
                     ->placeholder('Pilih Karyawan'),
+
                 Select::make('status')
                     ->options([
                         'c' => 'Cuti',
@@ -49,14 +53,17 @@ class AbsensiCutiResource extends Resource
                     ->searchable()
                     ->label('Status')
                     ->placeholder('Pilih Status'),
+
                 DatePicker::make('tgl_mulai')
                     ->required()
                     ->label('Tanggal Mulai')
                     ->placeholder('Pilih Tanggal Mulai'),
+
                 DatePicker::make('tgl_selesai')
                     ->required()
                     ->label('Tanggal Akhir')
                     ->placeholder('Pilih Tanggal Akhir'),
+
                 Textarea::make('keterangan')
                     ->required()
                     ->visible()

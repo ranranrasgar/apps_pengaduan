@@ -143,46 +143,50 @@ class AbsensiController extends Controller
         $end_date = $request->query('end_date');
         $kantor = $request->query('kantor');
         $status = $request->query('status');
-        // $karyawan = $request->query('karyawan');
+        $sortColumn = $request->query('sort_column', 'tgl_masuk');
+        $sortDirection = $request->query('sort_direction', 'asc');
 
-        // dd($start_date, $end_date, $kantor, $status, $karyawan);
-        // exit;
-        // Mulai query dengan eager load relasi karyawan
-        $query = Absensi::with('karyawan.kantor');
+        // $query = Absensi::with('karyawan.kantor'); // select satu satu uy
+        $query = Absensi::query()
+            ->select('absensi.*')
+            ->join('karyawan', 'absensi.id_karyawan', '=', 'karyawan.id')
+            ->join('kantor', 'karyawan.id_kantor', '=', 'kantor.id')
+            ->with('karyawan.kantor');
 
         // Filter: Tanggal
         if ($start_date && $end_date) {
             $query->whereBetween(DB::raw('DATE(tgl_masuk)'), [$start_date, $end_date]);
         }
-
         // Filter: Kantor (via relasi karyawan → kantor)
         if ($kantor) {
             $query->whereHas('karyawan.kantor', function ($q) use ($kantor) {
                 $q->where('nama', $kantor);
             });
         }
-
-        // Filter: Karyawan
-        // if ($karyawan) {
-        //     $query->whereHas('karyawan', function ($q) use ($karyawan) {
-        //         $q->where('nama', $karyawan);
-        //     });
-        // }
-
-
         // Filter: Status
         if ($status) {
             $query->where('status', $status);
         }
 
+        if ($sortColumn === 'karyawan.kantor.nama') {
+            $query->orderBy('kantor.nama', $sortDirection);
+        } else {
+            $query->orderBy($sortColumn, $sortDirection);
+        }
+
+        $query->orderBy('karyawan.nama', 'asc');
         // Eksekusi query
         $absensi = $query
-            ->orderBy('tgl_masuk', 'asc')
-            // ->take(30) // opsional, bisa dihapus kalau tidak ingin limit
-            ->get();
+            // 🔹 Tambahin sorting column & direction
+            //
+            // ->orderBy($sortColumn, $sortDirection)
 
+            ->get();
         // Generate PDF
         $pdf = Pdf::loadView('pages.absensi.print.rekap-all', [
+            // 🔹 Tambahin sorting column & direction
+            'sortColumn' => $sortColumn,
+            'sortDirection' => $sortDirection,
             'absensi' => $absensi,
             'start_date' => $start_date,
             'end_date' => $end_date,

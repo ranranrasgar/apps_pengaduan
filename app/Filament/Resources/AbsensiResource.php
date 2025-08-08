@@ -130,6 +130,8 @@ class AbsensiResource extends Resource
                         default => $state,
                     }),
             ])
+            ->defaultSort('karyawan.nama', 'asc')
+
             ->filters([
                 // 🔍 Filter Berdasarkan Nama Karyawan
                 SelectFilter::make('kantor')
@@ -194,7 +196,6 @@ class AbsensiResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
-
                     ->label(false),
 
             ])

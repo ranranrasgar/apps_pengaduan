@@ -27,20 +27,17 @@ class ListAbsensis extends ListRecords
                 ->modalCancelActionLabel('Tidak')
                 ->action(function () {
                     $filters = $this->tableFilters;
-
                     $params = [
                         'start_date' => $filters['periode']['start_date'] ?? now()->startOfMonth()->toDateString(),
                         'end_date'   => $filters['periode']['end_date'] ?? now()->endOfMonth()->toDateString(),
                         'status'     => $filters['status']['value'] ?? null,
                         'kantor'     => $filters['kantor']['value'] ?? null,
-                        'karyawan'     => $filters['karyawan']['value'] ?? null,
+                        // 🔹 Tambahin sorting column & direction
+                        'sort_column' => $this->tableSortColumn ?? 'tgl_masuk',
+                        'sort_direction' => $this->tableSortDirection ?? 'asc',
                     ];
-
-
                     $query = array_filter($params);
-
                     $url = URL::route('absensi.export.all', $query);
-
                     return redirect()->away($url);
                 })
 
